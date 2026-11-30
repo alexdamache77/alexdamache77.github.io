@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design System – EcoTree · Alex Damache</title>
+  <title>Design System · EcoTree · Alex Damache</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -129,6 +129,9 @@
     }
   
     /* Big images rule: stacked, wider than text, click to zoom */
+    .image-block { margin-top: 40px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #161616; }
+    .image-block img { width: 100%; height: auto; display: block; }
+    .image-caption { color: var(--muted); text-align: center; background: rgba(22,22,22,0.7); border-top: 1px solid rgba(255,255,255,0.05); }
     .image-pair { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
     .image-pair .image-block.wide { grid-column: 1 / -1; }
     @media (max-width: 640px) { .image-pair { grid-template-columns: 1fr !important; } }
@@ -170,8 +173,8 @@
       <span class="tag">Figma</span>
       <span class="tag">Tokens</span>
     </div>
-    <h1>Design System — one library, every EcoTree product.</h1>
-    <p class="hero-desc">Built EcoTree's first shared component library and token system from scratch. It's now used across the full product suite — web app, B2B site, and mobile.</p>
+    <h1>Design System: one library, every EcoTree product.</h1>
+    <p class="hero-desc">Built EcoTree's first shared component library and token system from scratch. It's now used across the full product suite: web app, B2B site, and mobile.</p>
 
     <div class="one-sentence">
       <button class="one-sentence-toggle" id="osToggle" aria-expanded="false">
@@ -184,7 +187,7 @@
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
           In one sentence
         </div>
-        <p>EcoTree had no shared design language — every product looked slightly different and every new feature meant rebuilding components from scratch. I created a single component library and token system that the whole team now builds on, cutting design time and making the product look like one thing.</p>
+        <p>EcoTree had no shared design language. Every product looked slightly different and every new feature meant rebuilding components from scratch. I created a single component library and token system that the whole team now builds on, cutting design time and making the product look like one thing.</p>
       </div>
     </div>
   </div>
@@ -192,7 +195,7 @@
 
 <div class="container-wide">
   <div class="hero-image">
-    <img src="design-system-hero.jpg" alt="EcoTree design system" />
+    <img src="ds-components.jpg" alt="EcoTree design system components" />
   </div>
 </div>
 
@@ -237,10 +240,10 @@
 <section class="section container">
   <span class="eyebrow">Impact</span>
   <div class="metrics-grid">
-    <div class="metric"><div class="metric-value">1 source</div><div class="metric-label">of truth for all visual decisions — no more diverging styles across products</div></div>
-    <div class="metric"><div class="metric-value">Faster</div><div class="metric-label">design — new features built on existing components, not rebuilt from scratch each time</div></div>
-    <div class="metric"><div class="metric-value">Easier</div><div class="metric-label">dev handoff — tokens map directly to code variables, reducing back-and-forth</div></div>
-    <div class="metric"><div class="metric-value">Consistent</div><div class="metric-label">product — every surface looks and feels like EcoTree, not three different apps</div></div>
+    <div class="metric"><div class="metric-value">1 source</div><div class="metric-label">of truth for all visual decisions, no more diverging styles across products</div></div>
+    <div class="metric"><div class="metric-value">Faster</div><div class="metric-label">design: new features built on existing components, not rebuilt from scratch each time</div></div>
+    <div class="metric"><div class="metric-value">Easier</div><div class="metric-label">dev handoff: tokens map directly to code variables, reducing back-and-forth</div></div>
+    <div class="metric"><div class="metric-value">Consistent</div><div class="metric-label">product: every surface looks and feels like EcoTree, not three different apps</div></div>
   </div>
 </section>
 
@@ -249,7 +252,7 @@
   <div class="project-info">
     <div class="info-item"><div class="info-label">Company</div><div class="info-value">EcoTree International</div></div>
     <div class="info-item"><div class="info-label">Scope</div><div class="info-value">Full design system build</div></div>
-    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design — sole owner</div></div>
+    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design, sole owner</div></div>
     <div class="info-item"><div class="info-label">Tool</div><div class="info-value">Figma (Variables + Components)</div></div>
     <div class="info-item"><div class="info-label">Status</div><div class="info-value">Live and actively maintained</div></div>
   </div>
@@ -261,19 +264,19 @@
   <div class="features-grid">
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg></div>
-      <div class="feature-text"><h3>Token Architecture</h3><p>Defined the full token system — primitive, semantic, and component-level — mapped to design and code</p></div>
+      <div class="feature-text"><h3>Token Architecture</h3><p>Defined the full token system (primitive, semantic, and component-level), mapped to design and code</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Component Library</h3><p>Built and documented every component — buttons, forms, cards, navigation — with variants and states</p></div>
+      <div class="feature-text"><h3>Component Library</h3><p>Built and documented every component (buttons, forms, cards, navigation) with variants and states</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Figma Variables</h3><p>Used Figma Variables for theming and responsive tokens — connected directly to the component library</p></div>
+      <div class="feature-text"><h3>Figma Variables</h3><p>Used Figma Variables for theming and responsive tokens, connected directly to the component library</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Documentation</h3><p>Wrote usage guidelines for every component — when to use it, when not to, dos and don'ts</p></div>
+      <div class="feature-text"><h3>Documentation</h3><p>Wrote usage guidelines for every component: when to use it, when not to, dos and don'ts</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="4" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.3 6L8.4 5M7.3 8l1.1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
@@ -281,7 +284,7 @@
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="feature-text"><h3>Governance</h3><p>Set up a process for requesting new components, reviewing changes, and versioning — the system actually stays up to date</p></div>
+      <div class="feature-text"><h3>Governance</h3><p>Set up a process for requesting new components, reviewing changes, and versioning, so the system actually stays up to date</p></div>
     </div>
   </div>
 </section>
@@ -320,9 +323,12 @@
       </div>
       <div class="decision-col good-col">
         <p class="decision-col-label">The decision that made impact</p>
-        <p class="decision-col-text">Build it with tokens first — primitive values that semantic tokens reference, which component tokens then consume. Document every component properly. Set up a governance process so it stays current. Make it the default, not an option.</p>
+        <p class="decision-col-text">Build it with tokens first: primitive values that semantic tokens reference, which component tokens then consume. Document every component properly. Set up a governance process so it stays current. Make it the default, not an option.</p>
       </div>
     </div>
+  </div>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="ds-overview.jpg" alt="The full library: colours, type, buttons, atoms, molecules and organisms" loading="lazy" /><div class="image-caption">The full library: colours, type, buttons, atoms, molecules and organisms</div></div>
   </div>
 </section>
 
@@ -330,19 +336,26 @@
   <span class="eyebrow">Process</span>
   <h2 class="section-heading">Tokens first, components second</h2>
   <ul class="steps-list">
-    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Audit existing styles</h3><p>Inventoried every colour, type style, spacing value, and component across the main products. The audit revealed the full scope of inconsistency — and also showed which patterns were worth keeping.</p></div></li>
+    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Audit existing styles</h3><p>Inventoried every colour, type style, spacing value, and component across the main products. The audit revealed the full scope of inconsistency, and also showed which patterns were worth keeping.</p></div></li>
     <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>Define the token system</h3><p>Built a three-tier token architecture: primitive tokens (the raw values), semantic tokens (what they mean), and component tokens (what they do). This structure means you can retheme the entire product by changing a small number of values.</p></div></li>
-    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Build the component library</h3><p>Created every component in Figma with full variant support — size, state, theme. Used Figma Variables for theming. Documented each one with usage guidelines and annotated edge cases.</p></div></li>
-    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Align with engineering</h3><p>Mapped every design token to a CSS variable with the same naming convention. Worked with the dev team to adopt the system in code — the design and production layers now speak the same language.</p></div></li>
-    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>Governance and maintenance</h3><p>Set up a lightweight process: how to request a new component, how changes get reviewed, how the library gets versioned. The system is actively used and maintained — it didn't get abandoned after launch.</p></div></li>
+    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Build the component library</h3><p>Created every component in Figma with full variant support: size, state, theme. Used Figma Variables for theming. Documented each one with usage guidelines and annotated edge cases.</p></div></li>
+    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Align with engineering</h3><p>Mapped every design token to a CSS variable with the same naming convention. Worked with the dev team to adopt the system in code. The design and production layers now speak the same language.</p></div></li>
+    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>Governance and maintenance</h3><p>Set up a lightweight process: how to request a new component, how changes get reviewed, how the library gets versioned. The system is actively used and maintained. It didn't get abandoned after launch.</p></div></li>
   </ul>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block"><img src="ds-colors.jpg" alt="Colour tokens" loading="lazy" /><div class="image-caption">Colour tokens</div></div>
+    <div class="image-block"><img src="ds-typography.jpg" alt="Type scale in Montserrat" loading="lazy" /><div class="image-caption">Type scale in Montserrat</div></div>
+    <div class="image-block"><img src="ds-specs.jpg" alt="Component specs for handoff" loading="lazy" /><div class="image-caption">Component specs for handoff</div></div>
+    <div class="image-block"><img src="ds-interaction.jpg" alt="Interaction rules: click and hover" loading="lazy" /><div class="image-caption">Interaction rules: click and hover</div></div>
+    <div class="image-block wide"><img src="ds-website.jpg" alt="The system applied across the website" loading="lazy" /><div class="image-caption">The system applied across the website</div></div>
+  </div>
 </section>
 
 <section class="section container">
   <span class="eyebrow">Key insight</span>
   <div class="insight-box">
     <div class="insight-label">What made it stick</div>
-    <p>"A design system only works if it's easier to use than not to. I focused on making the components genuinely faster to work with than building from scratch — once that was true, adoption took care of itself."</p>
+    <p>"A design system only works if it's easier to use than not to. I focused on making the components genuinely faster to work with than building from scratch. Once that was true, adoption took care of itself."</p>
   </div>
 </section>
 
@@ -352,7 +365,7 @@
   <ul class="icon-list">
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Tokens are the foundation — not an optional layer</h3><p>Building components before defining tokens means you'll refactor everything later. Doing it in the right order is slower at the start and much faster at every step after.</p></div>
+      <div class="icon-item-body"><h3>Tokens are the foundation, not an optional layer</h3><p>Building components before defining tokens means you'll refactor everything later. Doing it in the right order is slower at the start and much faster at every step after.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>

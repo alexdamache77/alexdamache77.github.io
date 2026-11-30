@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account Redesign – EcoTree · Alex Damache</title>
+  <title>Account Redesign · EcoTree · Alex Damache</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -145,6 +145,9 @@
     }
   
     /* Big images rule: stacked, wider than text, click to zoom */
+    .image-block { margin-top: 40px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #161616; }
+    .image-block img { width: 100%; height: auto; display: block; }
+    .image-caption { color: var(--muted); text-align: center; background: rgba(22,22,22,0.7); border-top: 1px solid rgba(255,255,255,0.05); }
     .image-pair { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
     .image-pair .image-block.wide { grid-column: 1 / -1; }
     @media (max-width: 640px) { .image-pair { grid-template-columns: 1fr !important; } }
@@ -186,8 +189,8 @@
       <span class="tag">Product Redesign</span>
       <span class="tag">Design System</span>
     </div>
-    <h1>Account Redesign — the most visited page, zero support tickets.</h1>
-    <p class="hero-desc">A full redesign of EcoTree's account section — the most visited page in the product, used by tens of thousands of customers to manage their trees, track projects, and access certificates.</p>
+    <h1>Account Redesign: the most visited page, zero support tickets.</h1>
+    <p class="hero-desc">A full redesign of EcoTree's account section, the most visited page in the product, used by tens of thousands of customers to manage their trees, track projects, and access certificates.</p>
 
     <div class="one-sentence">
       <button class="one-sentence-toggle" id="osToggle" aria-expanded="false">
@@ -200,7 +203,7 @@
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
           In one sentence
         </div>
-        <p>EcoTree's account page was the most visited in the product and the most broken. We rebuilt it from scratch — new structure, new navigation, fully aligned with the design system. Certificate support tickets dropped to near zero.</p>
+        <p>EcoTree's account page was the most visited in the product and the most broken. We rebuilt it from scratch: new structure, new navigation, fully aligned with the design system. Certificate support tickets dropped to near zero.</p>
       </div>
     </div>
   </div>
@@ -208,7 +211,7 @@
 
 <div class="container-wide">
   <div class="hero-image">
-    <img src="img-mockup.jpg" alt="EcoTree account dashboard" />
+    <img src="img-trees.jpg" alt="Redesigned account overview" />
   </div>
 </div>
 
@@ -253,10 +256,10 @@
 <section class="section container">
   <span class="eyebrow">Impact</span>
   <div class="metrics-grid">
-    <div class="metric"><div class="metric-value">~0</div><div class="metric-label">certificate support tickets after launch — previously one of the most common complaints</div></div>
+    <div class="metric"><div class="metric-value">~0</div><div class="metric-label">certificate support tickets after launch, previously one of the most common complaints</div></div>
     <div class="metric"><div class="metric-value">5/5</div><div class="metric-label">design quality rating in post-launch customer survey</div></div>
     <div class="metric"><div class="metric-value">#1</div><div class="metric-label">most visited page in the product, used daily by tens of thousands of customers</div></div>
-    <div class="metric"><div class="metric-value">8+</div><div class="metric-label">usability tests run — referral, certificates, CO2 tracking, gift flows and more</div></div>
+    <div class="metric"><div class="metric-value">8+</div><div class="metric-label">usability tests run: referral, certificates, CO2 tracking, gift flows and more</div></div>
   </div>
 </section>
 
@@ -265,7 +268,7 @@
   <div class="project-info">
     <div class="info-item"><div class="info-label">Company</div><div class="info-value">EcoTree International</div></div>
     <div class="info-item"><div class="info-label">Year</div><div class="info-value">2023</div></div>
-    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design — led direction end to end</div></div>
+    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design, led direction end to end</div></div>
     <div class="info-item"><div class="info-label">Team</div><div class="info-value">+ 1 Senior Designer, 1 UX Intern</div></div>
     <div class="info-item"><div class="info-label">Outcome</div><div class="info-value">Fully live in production</div></div>
   </div>
@@ -289,7 +292,7 @@
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg></div>
-      <div class="feature-text"><h3>Design System Integration</h3><p>UI built entirely on EcoTree's component library — consistent, dev-ready, coherent</p></div>
+      <div class="feature-text"><h3>Design System Integration</h3><p>UI built entirely on EcoTree's component library: consistent, dev-ready, coherent</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
@@ -305,7 +308,7 @@
 <section class="section container">
   <span class="eyebrow">The problem</span>
   <h2 class="section-heading">The most important page was the most outdated</h2>
-  <p>The account section is where EcoTree customers spend most of their time — managing trees, tracking biodiversity projects, downloading certificates. The old version made all of that harder than it needed to be.</p>
+  <p>The account section is where EcoTree customers spend most of their time: managing trees, tracking biodiversity projects, downloading certificates. The old version made all of that harder than it needed to be.</p>
   <ul class="icon-list">
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 10.5v.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
@@ -313,13 +316,16 @@
     </li>
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10l3-3 2 2 5-5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>No clear navigation — multiple paths to the same thing</h3><p>The sitemap had grown organically over years. There were redundant routes to the same content, and users consistently couldn't find what they were looking for.</p></div>
+      <div class="icon-item-body"><h3>No clear navigation, multiple paths to the same thing</h3><p>The sitemap had grown organically over years. There were redundant routes to the same content, and users consistently couldn't find what they were looking for.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#ff6060" stroke-width="1.5"/><path d="M7 5v2.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
       <div class="icon-item-body"><h3>Visually inconsistent and disconnected from the design system</h3><p>Mixed colors, misaligned components, no connection to EcoTree's visual language. The page looked like a different product.</p></div>
     </li>
   </ul>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="img-initial.jpg" alt="The account before the redesign" loading="lazy" /><div class="image-caption">The account before the redesign</div></div>
+  </div>
 </section>
 
 <section class="section container">
@@ -336,9 +342,12 @@
       </div>
       <div class="decision-col good-col">
         <p class="decision-col-label">The decision that made impact</p>
-        <p class="decision-col-text">Restructure the information architecture first. Fix how users navigate before touching a single visual. The certificates weren't a styling problem — they were a navigation problem.</p>
+        <p class="decision-col-text">Restructure the information architecture first. Fix how users navigate before touching a single visual. The certificates weren't a styling problem. They were a navigation problem.</p>
       </div>
     </div>
+  </div>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="img-sitemap.jpg" alt="New structure for the account" loading="lazy" /><div class="image-caption">New structure for the account</div></div>
   </div>
 </section>
 
@@ -347,20 +356,30 @@
   <h2 class="section-heading">Structure first, visuals second</h2>
   <ul class="steps-list">
     <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Research</h3><p>Stakeholder interviews, competitor benchmarking, a full UX audit of the existing platform, and user interviews. We also used Mouseflow session recordings and CSM feedback to find exactly where users were dropping off.</p></div></li>
-    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>New sitemap</h3><p>Completely reorganised the information architecture. Fewer redundant paths, clearer sections, certificates surfaced at the top level — not buried three clicks deep.</p></div></li>
-    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Card sorting</h3><p>Validated the new structure with real users before building anything. Made sure the categories matched how customers actually think about their account — not how we thought they should.</p></div></li>
-    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Wireframes and usability testing</h3><p>Multiple rounds of prototype tests — 8+ tests covering referral, certificates, CO2 tracking, gift flows, and more. Iterated until users could complete every key task without guidance.</p></div></li>
-    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>UI built on the design system</h3><p>Final designs used EcoTree's component library throughout. The dashboard finally felt like part of the same product as the rest of the site — and the dev team could move faster because of it.</p></div></li>
+    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>New sitemap</h3><p>Completely reorganised the information architecture. Fewer redundant paths, clearer sections, certificates surfaced at the top level, not buried three clicks deep.</p></div></li>
+    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Card sorting</h3><p>Validated the new structure with real users before building anything. Made sure the categories matched how customers actually think about their account, not how we thought they should.</p></div></li>
+    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Wireframes and usability testing</h3><p>Multiple rounds of prototype tests: 8+ tests covering referral, certificates, CO2 tracking, gift flows, and more. Iterated until users could complete every key task without guidance.</p></div></li>
+    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>UI built on the design system</h3><p>Final designs used EcoTree's component library throughout. The dashboard finally felt like part of the same product as the rest of the site, and the dev team could move faster because of it.</p></div></li>
   </ul>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="img-wireframes.jpg" alt="Wireframes for desktop and mobile" loading="lazy" /><div class="image-caption">Wireframes for desktop and mobile</div></div>
+    <div class="image-block"><img src="img-subs.jpg" alt="Subscriptions" loading="lazy" /><div class="image-caption">Subscriptions</div></div>
+    <div class="image-block"><img src="img-tree-detail.jpg" alt="Tree detail with certificate download" loading="lazy" /><div class="image-caption">Tree detail with certificate download</div></div>
+    <div class="image-block wide"><img src="img-mobile.jpg" alt="Mobile: subscriptions, biodiversity and news" loading="lazy" /><div class="image-caption">Mobile: subscriptions, biodiversity and news</div></div>
+  </div>
 </section>
 
 <section class="section container">
   <span class="eyebrow">Research</span>
   <h2 class="section-heading">Support tickets as research data</h2>
-  <p>Certificate complaints showing up repeatedly in support tickets was the clearest signal we had. We didn't need a user interview to know something was broken — it was already in the data.</p>
+  <p>Certificate complaints showing up repeatedly in support tickets was the clearest signal we had. We didn't need a user interview to know something was broken. It was already in the data.</p>
   <div class="insight-box">
     <div class="insight-label">Key insight</div>
-    <p>"The sitemap had grown organically for years. We weren't redesigning a page — we were untangling a structure that nobody had intentionally designed in the first place."</p>
+    <p>"The sitemap had grown organically for years. We weren't redesigning a page. We were untangling a structure that nobody had intentionally designed in the first place."</p>
+  </div>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block"><img src="img-research.jpg" alt="Benchmark and test results" loading="lazy" /><div class="image-caption">Benchmark and test results</div></div>
+    <div class="image-block"><img src="img-testing.jpg" alt="Usability tests run during the project" loading="lazy" /><div class="image-caption">Usability tests run during the project</div></div>
   </div>
 </section>
 
@@ -378,7 +397,7 @@
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Test at wireframe stage — not after high-fidelity</h3><p>We caught navigation issues early that would have been expensive to fix later. The 8 usability tests were the reason the final design worked on day one.</p></div>
+      <div class="icon-item-body"><h3>Test at wireframe stage, not after high-fidelity</h3><p>We caught navigation issues early that would have been expensive to fix later. The 8 usability tests were the reason the final design worked on day one.</p></div>
     </li>
   </ul>
 </section>
@@ -386,7 +405,7 @@
 <section class="next-project container">
   <p class="next-label">Next project</p>
   <a href="gift-process.html" class="next-link">
-    Gift Flow — gifting a tree, no account required.
+    Gift Flow: gifting a tree, no account required.
     <svg class="next-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </section>

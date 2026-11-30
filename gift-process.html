@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gift Flow – EcoTree · Alex Damache</title>
+  <title>Gift Flow · EcoTree · Alex Damache</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -133,6 +133,9 @@
     }
   
     /* Big images rule: stacked, wider than text, click to zoom */
+    .image-block { margin-top: 40px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #161616; }
+    .image-block img { width: 100%; height: auto; display: block; }
+    .image-caption { color: var(--muted); text-align: center; background: rgba(22,22,22,0.7); border-top: 1px solid rgba(255,255,255,0.05); }
     .image-pair { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
     .image-pair .image-block.wide { grid-column: 1 / -1; }
     @media (max-width: 640px) { .image-pair { grid-template-columns: 1fr !important; } }
@@ -174,7 +177,7 @@
       <span class="tag">Product Redesign</span>
       <span class="tag">Ecommerce</span>
     </div>
-    <h1>Gift Flow — gifting a tree, no account required.</h1>
+    <h1>Gift Flow: gifting a tree, no account required.</h1>
     <p class="hero-desc">Redesigned the full tree gifting experience end to end. One decision per step, a live gift status dashboard, and no mandatory account creation mid-flow.</p>
 
     <div class="one-sentence">
@@ -188,7 +191,7 @@
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
           In one sentence
         </div>
-        <p>Gifting a tree on EcoTree used to mean too many choices on one screen, a confusing flow, and constant calls to support. We rebuilt it as a simple step-by-step process — one decision at a time, with a live gift tracker and no account wall.</p>
+        <p>Gifting a tree on EcoTree used to mean too many choices on one screen, a confusing flow, and constant calls to support. We rebuilt it as a simple step-by-step process: one decision at a time, with a live gift tracker and no account wall.</p>
       </div>
     </div>
   </div>
@@ -196,7 +199,7 @@
 
 <div class="container-wide">
   <div class="hero-image">
-    <img src="gift-hero.jpg" alt="EcoTree gift flow" />
+    <img src="gift-mockup.jpg" alt="Gift dashboard on desktop" />
   </div>
 </div>
 
@@ -241,10 +244,10 @@
 <section class="section container">
   <span class="eyebrow">Impact</span>
   <div class="metrics-grid">
-    <div class="metric"><div class="metric-value">↓ Support</div><div class="metric-label">Gift-related support tickets dropped — users can now complete the flow independently</div></div>
-    <div class="metric"><div class="metric-value">1 choice</div><div class="metric-label">per screen — down from multiple decisions crammed onto a single view</div></div>
-    <div class="metric"><div class="metric-value">Draft</div><div class="metric-label">mode added — users can save progress and return without losing their work</div></div>
-    <div class="metric"><div class="metric-value">Live</div><div class="metric-label">gift status tracker — recipients and senders can follow the gift at every stage</div></div>
+    <div class="metric"><div class="metric-value">↓ Support</div><div class="metric-label">Gift-related support tickets dropped. Users can now complete the flow independently</div></div>
+    <div class="metric"><div class="metric-value">1 choice</div><div class="metric-label">per screen, down from multiple decisions crammed onto a single view</div></div>
+    <div class="metric"><div class="metric-value">Draft</div><div class="metric-label">mode added, so users can save progress and return without losing their work</div></div>
+    <div class="metric"><div class="metric-value">Live</div><div class="metric-label">gift status tracker, so recipients and senders can follow the gift at every stage</div></div>
   </div>
 </section>
 
@@ -253,7 +256,7 @@
   <div class="project-info">
     <div class="info-item"><div class="info-label">Company</div><div class="info-value">EcoTree International</div></div>
     <div class="info-item"><div class="info-label">Year</div><div class="info-value">2023</div></div>
-    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design — led direction end to end</div></div>
+    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design, led direction end to end</div></div>
     <div class="info-item"><div class="info-label">Team</div><div class="info-value">+ 1 Senior Designer, 1 UX Intern</div></div>
     <div class="info-item"><div class="info-label">Outcome</div><div class="info-value">Fully live in production</div></div>
   </div>
@@ -265,11 +268,11 @@
   <div class="features-grid">
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="feature-text"><h3>UX Audit</h3><p>Full audit of the existing gifting flow — identifying every drop-off point and confusing decision</p></div>
+      <div class="feature-text"><h3>UX Audit</h3><p>Full audit of the existing gifting flow, identifying every drop-off point and confusing decision</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Flow Design</h3><p>Rebuilt the full user flow from scratch — one decision per step, clear progress, no dead ends</p></div>
+      <div class="feature-text"><h3>Flow Design</h3><p>Rebuilt the full user flow from scratch: one decision per step, clear progress, no dead ends</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
@@ -277,15 +280,15 @@
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Wireframing & Prototyping</h3><p>Low-fi wireframes tested with users before moving to high-fidelity — no wasted design cycles</p></div>
+      <div class="feature-text"><h3>Wireframing & Prototyping</h3><p>Low-fi wireframes tested with users before moving to high-fidelity, so no wasted design cycles</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg></div>
-      <div class="feature-text"><h3>Responsive Design</h3><p>Designed for desktop and mobile simultaneously — not retrofitted after the fact</p></div>
+      <div class="feature-text"><h3>Responsive Design</h3><p>Designed for desktop and mobile simultaneously, not retrofitted after the fact</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="4" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.3 6L8.4 5M7.3 8l1.1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Dev Collaboration</h3><p>Worked closely with engineering through implementation — the live flow matches the design intent</p></div>
+      <div class="feature-text"><h3>Dev Collaboration</h3><p>Worked closely with engineering through implementation, so the live flow matches the design intent</p></div>
     </div>
   </div>
 </section>
@@ -308,6 +311,9 @@
       <div class="icon-item-body"><h3>Outdated UI with no connection to the design system</h3><p>The gifting screens looked like a different product entirely. Visual inconsistencies undermined trust at the exact moment users were about to spend money.</p></div>
     </li>
   </ul>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="gift-old.jpg" alt="The old flow: every delivery option on one screen, with the issues we found" loading="lazy" /><div class="image-caption">The old flow: every delivery option on one screen, with the issues we found</div></div>
+  </div>
 </section>
 
 <section class="section container">
@@ -328,6 +334,11 @@
       </div>
     </div>
   </div>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="gift-desktop.jpg" alt="Desktop: one question per step, next to the new gift dashboard" loading="lazy" /><div class="image-caption">Desktop: one question per step, next to the new gift dashboard</div></div>
+    <div class="image-block"><img src="gift-mobile.jpg" alt="Mobile: sending mode, dashboard and theme steps" loading="lazy" /><div class="image-caption">Mobile: sending mode, dashboard and theme steps</div></div>
+    <div class="image-block"><img src="gift-features.jpg" alt="Continue later saves a draft, and every gift shows its status" loading="lazy" /><div class="image-caption">Continue later saves a draft, and every gift shows its status</div></div>
+  </div>
 </section>
 
 <section class="section container">
@@ -337,9 +348,14 @@
     <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>UX audit and research</h3><p>Documented every problem in the existing flow. Cross-referenced with support ticket themes to prioritize what mattered most. Benchmarked gifting flows from e-commerce leaders and took specific inspiration from Duolingo's single-screen focus.</p></div></li>
     <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>New user flow</h3><p>Rebuilt the flow around one decision per step: pick the tree and options → personalize the gift → preview and confirm. Each screen has one primary action. No more decision fatigue.</p></div></li>
     <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Wireframes and testing</h3><p>Translated the new flow into wireframes with Melina. Tested early with users to validate that the step structure made sense before touching visual design. Iterated based on feedback.</p></div></li>
-    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>UI design</h3><p>Built on EcoTree's design system — clean layouts, one primary CTA per screen, nature-inspired visuals. Designed desktop and mobile in parallel to avoid late-stage adaptation work.</p></div></li>
+    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>UI design</h3><p>Built on EcoTree's design system: clean layouts, one primary CTA per screen, nature-inspired visuals. Designed desktop and mobile in parallel to avoid late-stage adaptation work.</p></div></li>
     <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>New features: draft mode + gift tracker</h3><p>Added two features that weren't in scope originally but came out of user testing: save-as-draft so users can come back later, and a live gift status dashboard showing the full journey from "sent" to "activated by recipient."</p></div></li>
   </ul>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="gift-flow.jpg" alt="The new user flow, one decision per step" loading="lazy" /><div class="image-caption">The new user flow, one decision per step</div></div>
+    <div class="image-block"><img src="gift-wireframes.jpg" alt="Wireframes for each step" loading="lazy" /><div class="image-caption">Wireframes for each step</div></div>
+    <div class="image-block"><img src="gift-design.jpg" alt="Final screens across the flow" loading="lazy" /><div class="image-caption">Final screens across the flow</div></div>
+  </div>
 </section>
 
 <section class="section container">
@@ -348,7 +364,11 @@
   <p>The pattern was consistent across IKEA, Apple, and Duolingo: one screen, one task. The moment you ask users to make more than one decision at once, you start losing them.</p>
   <div class="insight-box">
     <div class="insight-label">Key insight</div>
-    <p>"The old flow wasn't confusing because it was complicated — it was confusing because it asked users to hold too many things in their head at once. Splitting decisions across steps made the same content feel simple."</p>
+    <p>"The old flow wasn't confusing because it was complicated. It was confusing because it asked users to hold too many things in their head at once. Splitting decisions across steps made the same content feel simple."</p>
+  </div>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block"><img src="gift-research.jpg" alt="Audit of the old flow with notes from support" loading="lazy" /><div class="image-caption">Audit of the old flow with notes from support</div></div>
+    <div class="image-block"><img src="gift-benchmark.jpg" alt="Benchmark of onboarding and checkout patterns" loading="lazy" /><div class="image-caption">Benchmark of onboarding and checkout patterns</div></div>
   </div>
 </section>
 
@@ -362,11 +382,11 @@
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Confidence at every step reduces support load</h3><p>The gift status dashboard wasn't in the original brief — it came from users asking "did it send?" in testing. Adding it removed an entire category of support tickets.</p></div>
+      <div class="icon-item-body"><h3>Confidence at every step reduces support load</h3><p>The gift status dashboard wasn't in the original brief. It came from users asking "did it send?" in testing. Adding it removed an entire category of support tickets.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Features emerge from testing, not briefs</h3><p>Both major new features — draft mode and the gift tracker — came directly from what we heard in user sessions. The brief didn't ask for them. The users did.</p></div>
+      <div class="icon-item-body"><h3>Features emerge from testing, not briefs</h3><p>Both major new features (draft mode and the gift tracker) came directly from what we heard in user sessions. The brief didn't ask for them. The users did.</p></div>
     </li>
   </ul>
 </section>
@@ -374,7 +394,7 @@
 <section class="next-project container">
   <p class="next-label">Next project</p>
   <a href="b2b-website.html" class="next-link">
-    B2B Website — +48% leads, +55% traffic, +19% conversion.
+    B2B Website: +48% leads, +55% traffic, +19% conversion.
     <svg class="next-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </section>
