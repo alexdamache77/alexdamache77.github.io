@@ -143,7 +143,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 20%;
       filter: grayscale(1);
     }
 
@@ -403,6 +403,8 @@
     .about {
       padding: 80px 0;
       border-top: 1px solid var(--border);
+    }
+    .about-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 64px;
@@ -415,6 +417,7 @@
       width: 100%;
       height: auto;
       display: block;
+      border-radius: 12px;
     }
     .about-text h2 {
       font-size: 24px;
@@ -470,9 +473,25 @@
     }
 
     /* ── Responsive ── */
+    .btn-cv {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--subtle);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-cv:hover { color: var(--heading); border-color: rgba(255,255,255,0.25); }
+
     @media (max-width: 640px) {
       .metrics-grid, .projects-grid { grid-template-columns: 1fr; }
-      .about { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
       .about-photo { aspect-ratio: 3/2; }
       .nav-links { display: none; }
     }
@@ -511,7 +530,10 @@
           <div class="hero-links">
             <a href="#work" class="btn btn-primary">View work</a>
             <a href="mailto:alexdamache1@gmail.com" class="btn btn-ghost">Get in touch</a>
-            <a href="https://www.linkedin.com/in/alexdamache" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+            <a href="Alex-Damache-CV.pdf" download class="btn-cv">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 6.5l3 3 3-3M2.5 11h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download CV
+            </a>
           </div>
         </div>
       </div>
@@ -561,7 +583,7 @@
             <span class="project-title">Guest Checkout</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">Removed account creation from the purchase flow. Adopted by 50%+ of new customers.</p>
+          <p class="project-desc">Removed the account wall. 50%+ of new customers now skip it.</p>
         </a>
 
         <a href="account-redesign.html" class="project-card">
@@ -576,7 +598,7 @@
             <span class="project-title">Account Redesign</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">Rebuilt the most visited page in the product. Support tickets for certificates dropped to near zero.</p>
+          <p class="project-desc">The most visited page, rebuilt. Certificate support tickets dropped to near zero.</p>
         </a>
 
         <a href="gift-process.html" class="project-card">
@@ -591,7 +613,7 @@
             <span class="project-title">Gift Flow</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">Redesigned the gifting experience end to end. Removed mandatory account creation mid-flow.</p>
+          <p class="project-desc">Cut mandatory account creation from the gifting flow. Buying a tree as a gift got simple.</p>
         </a>
 
         <a href="b2b-website.html" class="project-card">
@@ -606,7 +628,7 @@
             <span class="project-title">B2B Website</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">Full website redesign. +48% leads, +55% traffic, +19% conversion in 9 months.</p>
+          <p class="project-desc">+48% leads. +55% traffic. +19% conversion. Full website redesign, 9 months post-launch.</p>
         </a>
 
         <a href="design-system.html" class="project-card">
@@ -621,7 +643,7 @@
             <span class="project-title">EcoTree Design System</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">Built the component library and token system used across all EcoTree products.</p>
+          <p class="project-desc">One component library, one token system. Used across every EcoTree product.</p>
         </a>
 
       </div>
@@ -630,16 +652,18 @@
 
   <!-- About -->
   <section class="about" id="about">
-    <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 900px; margin: 0 auto; padding: 0 24px;">
-      <div class="about-photo">
-        <img src="Alex-Damache.jpg" alt="Alex Damache" />
-      </div>
-      <div class="about-text">
-        <h2>About me</h2>
-        <p>I'm a Senior Product Designer based in Copenhagen. Since 2019 I've been at EcoTree International, where I run design solo — UX, UI, and the design system.</p>
-        <p>I care about research. I've learned that the best interfaces come from really understanding the problem first — talking to users, digging into data, then sketching. Figma comes later.</p>
-        <p>I also use AI heavily in my workflow, both for research and for building tools that make the design process faster.</p>
-        <a href="mailto:alexdamache1@gmail.com" class="btn btn-ghost">Get in touch</a>
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-photo">
+          <img src="Alex-Damache.jpg" alt="Alex Damache" />
+        </div>
+        <div class="about-text">
+          <h2>About me</h2>
+          <p>I'm a Senior Product Designer based in Copenhagen. Since 2019 I've been at EcoTree International, where I run design solo — UX, UI, and the design system.</p>
+          <p>I care about research. I've learned that the best interfaces come from really understanding the problem first — talking to users, digging into data, then sketching. Figma comes later.</p>
+          <p>I also use AI heavily in my workflow, both for research and for building tools that make the design process faster.</p>
+          <a href="mailto:alexdamache1@gmail.com" class="btn btn-ghost">Get in touch</a>
+        </div>
       </div>
     </div>
   </section>

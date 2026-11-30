@@ -28,21 +28,46 @@
     .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
     .container-wide { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
+    /* ── Hero ── */
     .hero { padding: 128px 0 56px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.1s; }
     .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
-    .tag { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.06); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 20px; }
+
+    /* Tags */
+    .tag { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.06); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; }
+    .tag svg { flex-shrink: 0; }
     .tag-accent { color: var(--accent); background: rgba(212,242,112,0.08); border-color: rgba(212,242,112,0.15); }
     .hero h1 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 600; color: var(--heading); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; }
     .hero-desc { font-size: 17px; color: var(--subtle); max-width: 580px; line-height: 1.65; }
     .hero-image { margin: 56px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); opacity: 0; animation: fadeUp 0.6s ease forwards 0.3s; }
     .hero-image img { width: 100%; display: block; }
 
+    /* ── Plain English box ── */
+    .one-sentence { margin-top: 40px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; overflow: hidden; }
+    .one-sentence-toggle { display: flex; align-items: center; gap: 8px; padding: 12px 18px; cursor: pointer; user-select: none; background: rgba(255,255,255,0.03); border: none; width: 100%; text-align: left; color: var(--subtle); font-family: inherit; font-size: 13px; font-weight: 500; transition: background 0.2s; }
+    .one-sentence-toggle:hover { background: rgba(255,255,255,0.06); }
+    .one-sentence-toggle svg { flex-shrink: 0; transition: transform 0.2s; }
+    .one-sentence-toggle.open svg.chevron { transform: rotate(180deg); }
+    .one-sentence-body { padding: 18px 20px 20px; border-top: 1px solid rgba(255,255,255,0.07); display: none; }
+    .one-sentence-body.open { display: block; }
+    .one-sentence-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .one-sentence-body p { font-size: 15px; color: var(--body); line-height: 1.7; }
+
+    /* ── Sections ── */
     .section { padding: 72px 0; border-top: 1px solid var(--border); }
     .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: block; }
     .section-heading { font-size: 22px; font-weight: 600; color: var(--heading); letter-spacing: -0.02em; margin-bottom: 20px; }
     .section p { font-size: 15px; color: var(--subtle); line-height: 1.75; margin-bottom: 16px; max-width: 660px; }
     .section p:last-child { margin-bottom: 0; }
 
+    /* ── Stats strip ── */
+    .stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; margin-top: 40px; }
+    .stat-item { background: rgba(22,22,22,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+    .stat-icon-label { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .stat-icon-label svg { flex-shrink: 0; color: var(--muted); }
+    .stat-value { font-size: 18px; font-weight: 600; color: var(--heading); letter-spacing: -0.02em; line-height: 1.2; }
+    .stat-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    /* ── Impact metrics ── */
     .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
     .metric { background: rgba(22,22,22,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 32px 28px; transition: background 0.2s; opacity: 0; transform: translateY(8px); position: relative; overflow: hidden; }
     .metric::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%); pointer-events: none; }
@@ -51,18 +76,28 @@
     .metric-value { font-size: clamp(24px, 3.5vw, 36px); font-weight: 600; color: var(--accent); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px; }
     .metric-label { font-size: 13px; color: var(--subtle); line-height: 1.5; }
 
+    /* ── Features grid ── */
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; margin-top: 32px; }
+    .feature-item { background: rgba(22,22,22,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 24px 26px; display: flex; gap: 14px; align-items: flex-start; transition: background 0.2s; }
+    .feature-item:hover { background: rgba(28,28,28,0.8); }
+    .feature-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: var(--subtle); }
+    .feature-text h3 { font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .feature-text p { font-size: 13px; color: var(--subtle); line-height: 1.55; margin: 0; max-width: none; }
+
+    /* ── Project info ── */
     .project-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; margin-top: 32px; }
     .info-item { background: rgba(22,22,22,0.7); backdrop-filter: blur(16px); padding: 20px 22px; }
     .info-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
     .info-value { font-size: 14px; font-weight: 500; color: var(--heading); }
 
+    /* ── Images ── */
     .image-block { margin-top: 40px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
     .image-block img { width: 100%; display: block; }
     .image-caption { font-size: 12px; color: var(--muted); text-align: center; padding: 12px 16px; background: rgba(22,22,22,0.7); border-top: 1px solid rgba(255,255,255,0.05); }
     .image-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
     .image-pair .image-block { margin-top: 0; }
 
-    /* Numbered steps */
+    /* ── Numbered steps ── */
     .steps-list { list-style: none; display: flex; flex-direction: column; margin-top: 32px; }
     .step-item { display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid var(--border); align-items: start; }
     .step-item:last-child { border-bottom: 1px solid var(--border); }
@@ -70,7 +105,7 @@
     .step-body h3 { font-size: 15px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin-bottom: 6px; }
     .step-body p { font-size: 14px; color: var(--subtle); line-height: 1.65; margin: 0; max-width: none; }
 
-    /* Icon list */
+    /* ── Icon list ── */
     .icon-list { list-style: none; display: flex; flex-direction: column; margin-top: 32px; }
     .icon-item { display: flex; gap: 16px; padding: 22px 0; border-top: 1px solid var(--border); align-items: flex-start; }
     .icon-item:last-child { border-bottom: 1px solid var(--border); }
@@ -80,12 +115,27 @@
     .icon-item-body h3 { font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 4px; letter-spacing: -0.01em; }
     .icon-item-body p { font-size: 14px; color: var(--subtle); line-height: 1.65; margin: 0; max-width: none; }
 
-    /* Insight */
+    /* ── Insight ── */
     .insight-box { margin-top: 32px; background: rgba(212,242,112,0.04); border: 1px solid rgba(212,242,112,0.15); border-radius: 12px; padding: 24px 28px; }
     .insight-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
     .insight-box p { font-size: 15px; color: var(--body); line-height: 1.75; margin: 0; max-width: none; font-style: italic; }
 
-    /* Next */
+    /* ── Decision block ── */
+    .decision-block { margin-top: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+    .decision-label { display: flex; gap: 1px; background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .decision-badge { flex: 1; padding: 10px 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .decision-badge.junior { color: #ff6060; background: rgba(255,80,80,0.06); }
+    .decision-badge.senior { color: var(--accent); background: rgba(212,242,112,0.05); }
+    .decision-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.06); }
+    .decision-col { background: rgba(14,14,14,0.9); padding: 24px 26px; }
+    .decision-col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    .junior-col .decision-col-label { color: #ff6060; }
+    .senior-col .decision-col-label { color: var(--accent); }
+    .decision-col-text { font-size: 14px; color: var(--subtle); line-height: 1.65; }
+    .senior-col .decision-col-text { color: var(--body); }
+    @media (max-width: 640px) { .decision-compare { grid-template-columns: 1fr; } }
+
+    /* ── Next ── */
     .next-project { padding: 72px 0; border-top: 1px solid var(--border); }
     .next-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
     .next-link { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(18px, 3vw, 28px); font-weight: 600; color: var(--heading); text-decoration: none; letter-spacing: -0.02em; transition: color 0.2s; }
@@ -95,7 +145,12 @@
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { .hero, .hero-image, .metric { animation: none; opacity: 1; transform: none; } }
-    @media (max-width: 640px) { .metrics-grid { grid-template-columns: 1fr; } .image-pair { grid-template-columns: 1fr; } .step-item { grid-template-columns: 36px 1fr; gap: 16px; } }
+    @media (max-width: 640px) {
+      .metrics-grid, .features-grid { grid-template-columns: 1fr; }
+      .image-pair { grid-template-columns: 1fr; }
+      .step-item { grid-template-columns: 36px 1fr; gap: 16px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -119,12 +174,34 @@
 <section class="container">
   <div class="hero">
     <div class="hero-eyebrow">
-      <span class="tag">UX Research</span>
-      <span class="tag">Ecommerce</span>
+      <span class="tag">
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        UX Research
+      </span>
+      <span class="tag">
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="4" width="9" height="7" rx="1.2" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 4V3a2.5 2.5 0 0 1 5 0v1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Ecommerce
+      </span>
       <span class="tag tag-accent">EcoTree</span>
     </div>
-    <h1>Guest Checkout</h1>
+    <h1>Guest Checkout — half of new customers, zero friction.</h1>
     <p class="hero-desc">Removed the account creation wall from EcoTree's purchase flow. More than half of new customers now use it.</p>
+
+    <!-- Plain English box -->
+    <div class="one-sentence">
+      <button class="one-sentence-toggle" id="osToggle" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
+        In one sentence
+        <svg class="chevron" width="13" height="13" viewBox="0 0 14 14" fill="none" style="margin-left:4px"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="one-sentence-body" id="osBody">
+        <div class="one-sentence-eyebrow">
+          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
+          In one sentence
+        </div>
+        <p>EcoTree was making people create an account just to buy a tree. I removed that wall. Now you can check out as a guest — and over half of new customers choose to do exactly that.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -133,6 +210,45 @@
     <img src="gc-desktop-choice.jpg" alt="Guest checkout — how would you like to continue?" />
   </div>
 </div>
+
+<!-- Stats strip -->
+<section class="section container">
+  <span class="eyebrow">By the numbers</span>
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 10l2.5-3 2 2 2.5-3L11 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Adoption
+      </div>
+      <div class="stat-value">50%+</div>
+      <div class="stat-sub">of new customers use it</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Launched
+      </div>
+      <div class="stat-value">2023</div>
+      <div class="stat-sub">Live in production</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Time to ship
+      </div>
+      <div class="stat-value">6 weeks</div>
+      <div class="stat-sub">Research to production</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg>
+        Layouts
+      </div>
+      <div class="stat-value">2 shipped</div>
+      <div class="stat-sub">Mobile modal + desktop split</div>
+    </div>
+  </div>
+</section>
 
 <section class="section container">
   <span class="eyebrow">Impact</span>
@@ -152,6 +268,49 @@
     <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design</div></div>
     <div class="info-item"><div class="info-label">Type</div><div class="info-value">Ecommerce UX</div></div>
     <div class="info-item"><div class="info-label">Outcome</div><div class="info-value">Live in production</div></div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">What I worked on</span>
+  <h2 class="section-heading">Skills used on this project</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="feature-text"><h3>UX Research</h3><p>Funnel analytics, drop-off mapping, user interviews, competitive benchmarking</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-text"><h3>Interaction Design</h3><p>Flow mapping, wireframes, mobile and desktop layouts in parallel</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-text"><h3>Conversion Optimisation</h3><p>Identifying drop-off points, restructuring CTA hierarchy to reduce friction</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-text"><h3>Figma Prototyping</h3><p>High-fidelity prototypes for stakeholder review and developer handoff</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="4.5" width="4" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </div>
+      <div class="feature-text"><h3>Responsive Design</h3><p>Mobile modal and desktop split-panel — different constraints, same logic</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="4" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.3 6L8.4 5M7.3 8l1.1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-text"><h3>Dev Collaboration</h3><p>Worked directly with engineers through implementation, reviewed edge cases before launch</p></div>
+    </div>
   </div>
 </section>
 
@@ -202,8 +361,24 @@
 </section>
 
 <section class="section container">
-  <span class="eyebrow">Solution</span>
-  <h2 class="section-heading">A clear choice, guest first</h2>
+  <span class="eyebrow">The decision</span>
+  <div class="decision-block">
+    <div class="decision-label">
+      <span class="decision-badge junior">✕ The quick fix</span>
+      <span class="decision-badge senior">✓ The decision that made impact</span>
+    </div>
+    <div class="decision-compare">
+      <div class="decision-col junior-col">
+        <p class="decision-col-label">The quick fix</p>
+        <p class="decision-col-text">Build a better account creation form. Add progress indicators. Make it feel less intimidating.</p>
+      </div>
+      <div class="decision-col senior-col">
+        <p class="decision-col-label">The decision that made impact</p>
+        <p class="decision-col-text">Make guest checkout the primary CTA. Not hidden, not secondary. First. Users who want an account can create one after they've already had a good experience.</p>
+      </div>
+    </div>
+  </div>
+  <h2 class="section-heading" style="margin-top: 48px;">A clear choice, guest first</h2>
   <p>The new flow presents a clear choice upfront: continue as a guest, or log in / create an account. Guest checkout is the primary option. The design works across both mobile and desktop, adapting the layout without changing the logic.</p>
   <div class="image-pair">
     <div class="image-block"><img src="gc-mobile-choice.jpg" alt="Mobile — guest as primary CTA" /><div class="image-caption">Mobile — guest as primary CTA, member options secondary</div></div>
@@ -259,10 +434,21 @@
 <script>
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); observer.unobserve(entry.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.metric').forEach(el => observer.observe(el));
+
+  // Plain English toggle
+  const toggle = document.getElementById('osToggle');
+  const body = document.getElementById('osBody');
+  toggle.addEventListener('click', () => {
+    const open = body.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.childNodes[0].textContent = open ? ' Hide plain English ' : ' In one sentence ';
+  });
 </script>
 </body>
 </html>
