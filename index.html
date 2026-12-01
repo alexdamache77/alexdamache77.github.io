@@ -371,6 +371,14 @@
       align-items: center;
       justify-content: center;
     }
+    .project-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .project-thumbnail img { transform: scale(1.03); }
     .project-thumbnail-placeholder {
       font-size: 12px;
       color: var(--muted);
@@ -577,7 +585,7 @@
             <span class="tag">EcoTree</span>
           </div>
           <div class="project-thumbnail">
-            <span class="project-thumbnail-placeholder">Coming soon</span>
+            <img src="gc-create-mobile.jpg" alt="Guest checkout screen with guest as the first option" loading="lazy" />
           </div>
           <div class="project-meta">
             <span class="project-title">Guest Checkout</span>
@@ -592,7 +600,7 @@
             <span class="tag">EcoTree</span>
           </div>
           <div class="project-thumbnail">
-            <span class="project-thumbnail-placeholder">Coming soon</span>
+            <img src="account-redesign-hero.jpg" alt="Redesigned EcoTree account on a laptop" loading="lazy" />
           </div>
           <div class="project-meta">
             <span class="project-title">Account Redesign</span>
@@ -607,7 +615,7 @@
             <span class="tag">EcoTree</span>
           </div>
           <div class="project-thumbnail">
-            <span class="project-thumbnail-placeholder">Coming soon</span>
+            <img src="gift-mockup.jpg" alt="Gift dashboard on a laptop" loading="lazy" />
           </div>
           <div class="project-meta">
             <span class="project-title">Gift Flow</span>
@@ -622,7 +630,7 @@
             <span class="tag">EcoTree</span>
           </div>
           <div class="project-thumbnail">
-            <span class="project-thumbnail-placeholder">Coming soon</span>
+            <img src="b2b-hero.jpg" alt="EcoTree B2B website on a laptop" loading="lazy" />
           </div>
           <div class="project-meta">
             <span class="project-title">B2B Website</span>
@@ -637,7 +645,7 @@
             <span class="tag">EcoTree</span>
           </div>
           <div class="project-thumbnail">
-            <span class="project-thumbnail-placeholder">Coming soon</span>
+            <img src="ds-components.jpg" alt="EcoTree design system components" loading="lazy" />
           </div>
           <div class="project-meta">
             <span class="project-title">EcoTree Design System</span>
