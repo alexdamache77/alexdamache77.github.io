@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B Website · EcoTree · Alex Damache</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0e0e0e; --surface: #161616; --border: #242424;
+      --muted: #555; --subtle: #888; --body: #c8c8c8;
+      --heading: #f0f0f0; --accent: #d4f270;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--body); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0; background: rgba(14,14,14,0.55); backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.06); box-shadow: 0 1px 0 rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.06); transition: background 0.3s; }
+    nav.scrolled { background: rgba(14,14,14,0.72); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-name { font-size: 14px; font-weight: 500; color: var(--heading); letter-spacing: -0.01em; }
+    .nav-back { font-size: 13px; color: var(--subtle); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .nav-back:hover { color: var(--heading); }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+    .hero { padding: 128px 0 56px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.1s; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tag { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.06); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; }
+    .tag-accent { color: var(--accent); background: rgba(212,242,112,0.08); border-color: rgba(212,242,112,0.15); }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 600; color: var(--heading); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; }
+    .hero-desc { font-size: 17px; color: var(--subtle); max-width: 580px; line-height: 1.65; }
+    .hero-image { margin: 56px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); opacity: 0; animation: fadeIn 0.6s ease forwards 0.3s; }
+    .hero-image img { width: 100%; display: block; }
+
+    .one-sentence { margin-top: 40px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; overflow: hidden; }
+    .one-sentence-toggle { display: flex; align-items: center; gap: 8px; padding: 12px 18px; cursor: pointer; user-select: none; background: rgba(255,255,255,0.03); border: none; width: 100%; text-align: left; color: var(--subtle); font-family: inherit; font-size: 13px; font-weight: 500; transition: background 0.2s; }
+    .one-sentence-toggle:hover { background: rgba(255,255,255,0.06); }
+    .one-sentence-toggle .chevron { transition: transform 0.2s; margin-left: 4px; }
+    .one-sentence-toggle.open .chevron { transform: rotate(180deg); }
+    .one-sentence-body { padding: 18px 20px 20px; border-top: 1px solid rgba(255,255,255,0.07); display: none; }
+    .one-sentence-body.open { display: block; }
+    .one-sentence-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .one-sentence-body p { font-size: 15px; color: var(--body); line-height: 1.7; }
+
+    .section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: block; }
+    .section-heading { font-size: 22px; font-weight: 600; color: var(--heading); letter-spacing: -0.02em; margin-bottom: 20px; }
+    .section p { font-size: 15px; color: var(--subtle); line-height: 1.75; margin-bottom: 16px; max-width: 660px; }
+    .section p:last-child { margin-bottom: 0; }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; margin-top: 40px; }
+    .stat-item { background: rgba(22,22,22,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+    .stat-icon-label { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .stat-value { font-size: 18px; font-weight: 600; color: var(--heading); letter-spacing: -0.02em; line-height: 1.2; }
+    .stat-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
+    .metric { background: rgba(22,22,22,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 32px 28px; transition: background 0.2s; opacity: 0; transform: translateY(8px); position: relative; overflow: hidden; }
+    .metric::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%); pointer-events: none; }
+    .metric:hover { background: rgba(30,30,30,0.8); }
+    .metric.visible { animation: fadeUp 0.5s ease forwards; }
+    .metric-value { font-size: clamp(24px, 3.5vw, 36px); font-weight: 600; color: var(--accent); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px; }
+    .metric-label { font-size: 13px; color: var(--subtle); line-height: 1.5; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; margin-top: 32px; }
+    .feature-item { background: rgba(22,22,22,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 24px 26px; display: flex; gap: 14px; align-items: flex-start; transition: background 0.2s; }
+    .feature-item:hover { background: rgba(28,28,28,0.8); }
+    .feature-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: var(--subtle); }
+    .feature-text h3 { font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .feature-text p { font-size: 13px; color: var(--subtle); line-height: 1.55; margin: 0; max-width: none; }
+
+    .project-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; margin-top: 32px; }
+    .info-item { background: rgba(22,22,22,0.7); backdrop-filter: blur(16px); padding: 20px 22px; }
+    .info-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .info-value { font-size: 14px; font-weight: 500; color: var(--heading); }
+
+    .steps-list { list-style: none; display: flex; flex-direction: column; margin-top: 32px; }
+    .step-item { display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid var(--border); align-items: start; }
+    .step-item:last-child { border-bottom: 1px solid var(--border); }
+    .step-num { font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; padding-top: 2px; }
+    .step-body h3 { font-size: 15px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin-bottom: 6px; }
+    .step-body p { font-size: 14px; color: var(--subtle); line-height: 1.65; margin: 0; max-width: none; }
+
+    .icon-list { list-style: none; display: flex; flex-direction: column; margin-top: 32px; }
+    .icon-item { display: flex; gap: 16px; padding: 22px 0; border-top: 1px solid var(--border); align-items: flex-start; }
+    .icon-item:last-child { border-bottom: 1px solid var(--border); }
+    .icon-badge { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .icon-badge.red { background: rgba(255,80,80,0.12); }
+    .icon-badge.green { background: rgba(212,242,112,0.1); }
+    .icon-item-body h3 { font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 4px; letter-spacing: -0.01em; }
+    .icon-item-body p { font-size: 14px; color: var(--subtle); line-height: 1.65; margin: 0; max-width: none; }
+
+    .decision-block { margin-top: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+    .decision-label { display: flex; gap: 1px; background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .decision-badge { flex: 1; padding: 10px 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .decision-badge.bad { color: #ff6060; background: rgba(255,80,80,0.06); }
+    .decision-badge.good { color: var(--accent); background: rgba(212,242,112,0.05); }
+    .decision-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.06); }
+    .decision-col { background: rgba(14,14,14,0.9); padding: 24px 26px; }
+    .decision-col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    .bad-col .decision-col-label { color: #ff6060; }
+    .good-col .decision-col-label { color: var(--accent); }
+    .decision-col-text { font-size: 14px; color: var(--subtle); line-height: 1.65; }
+    .good-col .decision-col-text { color: var(--body); }
+
+    .insight-box { margin-top: 32px; background: rgba(212,242,112,0.04); border: 1px solid rgba(212,242,112,0.15); border-radius: 12px; padding: 24px 28px; }
+    .insight-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .insight-box p { font-size: 15px; color: var(--body); line-height: 1.75; margin: 0; max-width: none; font-style: italic; }
+
+    .next-project { padding: 72px 0; border-top: 1px solid var(--border); }
+    .next-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .next-link { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(18px, 3vw, 28px); font-weight: 600; color: var(--heading); text-decoration: none; letter-spacing: -0.02em; transition: color 0.2s; }
+    .next-link:hover { color: var(--accent); }
+    .next-arrow { transition: transform 0.2s; }
+    .next-link:hover .next-arrow { transform: translateX(4px); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero, .hero-image, .metric { animation: none; opacity: 1; transform: none; } }
+    @media (max-width: 640px) {
+      .metrics-grid, .features-grid { grid-template-columns: 1fr; }
+      .step-item { grid-template-columns: 36px 1fr; gap: 16px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .decision-compare { grid-template-columns: 1fr; }
+    }
+  
+    /* Big images rule: stacked, wider than text, click to zoom */
+    .image-block { margin-top: 40px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #161616; }
+    .image-block img { width: 100%; height: auto; display: block; }
+    .image-caption { color: var(--muted); text-align: center; background: rgba(22,22,22,0.7); border-top: 1px solid rgba(255,255,255,0.05); }
+    .image-pair { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .image-pair .image-block.wide { grid-column: 1 / -1; }
+    @media (max-width: 640px) { .image-pair { grid-template-columns: 1fr !important; } }
+    .image-block, .image-pair, .hero-image { width: min(1082px, calc(100vw - 48px)); margin-left: calc(50% - min(541px, 50vw - 24px)); }
+    .image-pair .image-block { width: 100%; margin-left: 0; margin-top: 0; }
+    .image-block img, .hero-image img { cursor: zoom-in; }
+    .image-caption { font-size: 13px; padding: 14px 18px; }
+    .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(8,8,8,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 64px 24px 56px; cursor: zoom-out; overflow: auto; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .lightbox img.full { max-width: none; max-height: none; cursor: zoom-out; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: #f0f0f0; font-size: 20px; line-height: 1; cursor: pointer; font-family: inherit; }
+    .lightbox-caption { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #888; text-align: center; max-width: 90vw; }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <svg width="22" height="22" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+        <path d="M422.018 255.432C422.018 280.026 411.956 302.384 395.747 318.594C379.537 334.803 357.179 344.865 332.585 344.865H328.673L225.266 166H332.585C382.332 166 422.018 206.245 422.018 255.432Z" fill="white"/>
+        <path d="M296.812 345.424H90L193.406 166L205.144 186.122L296.812 345.424Z" fill="white"/>
+      </svg>
+      <span class="nav-logo-name">Alex Damache</span>
+    </a>
+    <a href="index.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 2.5L4 7l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+  </div>
+</nav>
+
+<section class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <span class="tag tag-accent">EcoTree</span>
+      <span class="tag">Web Design</span>
+      <span class="tag">Conversion</span>
+      <span class="tag">B2B</span>
+    </div>
+    <h1>B2B Website: +48% leads, +55% traffic, +19% conversion.</h1>
+    <p class="hero-desc">Full redesign of EcoTree's B2B website. Nine months post-launch, it's the highest-performing version the site has ever had.</p>
+
+    <div class="one-sentence">
+      <button class="one-sentence-toggle" id="osToggle" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
+        In one sentence
+        <svg class="chevron" width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="one-sentence-body" id="osBody">
+        <div class="one-sentence-eyebrow">
+          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
+          In one sentence
+        </div>
+        <p>EcoTree's B2B site was underperforming: unclear value proposition, weak calls to action, and no clear path for corporate buyers. We rebuilt it from scratch and nine months later it had brought in 48% more leads, 55% more traffic, and a 19% lift in conversion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container-wide">
+  <div class="hero-image">
+    <img src="b2b-hero.jpg" alt="EcoTree B2B website redesign" />
+  </div>
+</div>
+
+<section class="section container">
+  <span class="eyebrow">By the numbers</span>
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Leads
+      </div>
+      <div class="stat-value">+48%</div>
+      <div class="stat-sub">9 months post-launch</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 10.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Traffic
+      </div>
+      <div class="stat-value">+55%</div>
+      <div class="stat-sub">Organic + direct combined</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Conversion
+      </div>
+      <div class="stat-value">+19%</div>
+      <div class="stat-sub">Visitor-to-lead rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-label">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Measured
+      </div>
+      <div class="stat-value">9 months</div>
+      <div class="stat-sub">Post-launch data window</div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">Impact</span>
+  <div class="metrics-grid">
+    <div class="metric"><div class="metric-value">+48%</div><div class="metric-label">Leads: the primary business metric for the B2B side of EcoTree</div></div>
+    <div class="metric"><div class="metric-value">+55%</div><div class="metric-label">Traffic: more companies finding and visiting the site</div></div>
+    <div class="metric"><div class="metric-value">+19%</div><div class="metric-label">Conversion rate: more of those visitors turning into qualified leads</div></div>
+    <div class="metric"><div class="metric-value">Full</div><div class="metric-label">redesign, not a refresh, every page rebuilt from a clear brief</div></div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">Overview</span>
+  <div class="project-info">
+    <div class="info-item"><div class="info-label">Company</div><div class="info-value">EcoTree International</div></div>
+    <div class="info-item"><div class="info-label">Scope</div><div class="info-value">Full website redesign</div></div>
+    <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design, led end to end</div></div>
+    <div class="info-item"><div class="info-label">Measured</div><div class="info-value">9 months post-launch</div></div>
+    <div class="info-item"><div class="info-label">Market</div><div class="info-value">Corporate / B2B</div></div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">What I worked on</span>
+  <h2 class="section-heading">Skills used on this project</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="feature-text"><h3>UX Strategy</h3><p>Defined the information architecture and content hierarchy for a B2B buyer audience</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div class="feature-text"><h3>Web Design</h3><p>Full visual redesign: every page, every section, designed to convert</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div class="feature-text"><h3>Conversion Optimisation</h3><p>Focused on the visitor-to-lead funnel: clearer CTAs, stronger value proposition, less friction</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div class="feature-text"><h3>Copywriting Direction</h3><p>Rewrote the messaging hierarchy, benefit-led, not feature-led</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg></div>
+      <div class="feature-text"><h3>Design System Integration</h3><p>Built on the EcoTree component library: consistent, scalable, easy to hand off</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="4" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.3 6L8.4 5M7.3 8l1.1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="feature-text"><h3>Dev Collaboration</h3><p>Close handoff with development: annotations, specs, responsive logic all documented in Figma</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">The problem</span>
+  <h2 class="section-heading">The site wasn't built for the buyer</h2>
+  <p>Corporate buyers landing on EcoTree's B2B site couldn't quickly understand why they should care or what to do next. The page structure was built around EcoTree's internal thinking, not the questions a procurement or sustainability lead actually has.</p>
+  <ul class="icon-list">
+    <li class="icon-item">
+      <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 10.5v.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="icon-item-body"><h3>Weak value proposition above the fold</h3><p>The hero said what EcoTree does, not why a business should choose it. Buyers bounced before they reached the content that would have convinced them.</p></div>
+    </li>
+    <li class="icon-item">
+      <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10l3-3 2 2 5-5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="icon-item-body"><h3>No clear path to contact or conversion</h3><p>CTAs were vague and scattered. A buyer who wanted to get in touch had to work to find the right next step. They usually didn't bother.</p></div>
+    </li>
+    <li class="icon-item">
+      <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#ff6060" stroke-width="1.5"/><path d="M7 5v2.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="icon-item-body"><h3>Outdated design mismatched with the brand</h3><p>The B2B site looked like a different company than the B2C product. No trust signal for a corporate buyer doing due diligence.</p></div>
+    </li>
+  </ul>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">The decision</span>
+  <div class="decision-block">
+    <div class="decision-label">
+      <span class="decision-badge bad">✕ The quick fix</span>
+      <span class="decision-badge good">✓ The decision that made impact</span>
+    </div>
+    <div class="decision-compare">
+      <div class="decision-col bad-col">
+        <p class="decision-col-label">The quick fix</p>
+        <p class="decision-col-text">Update the visuals. Better typography, fresher colours, some new images. Keep the same page structure and messaging.</p>
+      </div>
+      <div class="decision-col good-col">
+        <p class="decision-col-label">The decision that made impact</p>
+        <p class="decision-col-text">Start from the buyer's questions. Rewrite the messaging hierarchy from scratch, benefit-led, not feature-led. Rebuild the page structure so every section answers something a corporate buyer actually needs to know before they'll reach out.</p>
+      </div>
+    </div>
+  </div>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="b2b-design-01.jpg" alt="Homepage and how-we-work pages, built around what buyers ask first" loading="lazy" /><div class="image-caption">Homepage and how-we-work pages, built around what buyers ask first</div></div>
+    <div class="image-block"><img src="b2b-design-02.jpg" alt="Mobile pages for projects, gifting and certifications" loading="lazy" /><div class="image-caption">Mobile pages for projects, gifting and certifications</div></div>
+    <div class="image-block"><img src="b2b-design-03.jpg" alt="Reforestation and customer loyalty pages" loading="lazy" /><div class="image-caption">Reforestation and customer loyalty pages</div></div>
+    <div class="image-block wide"><img src="b2b-fullsite.jpg" alt="Values, testimonials and carbon pages" loading="lazy" /><div class="image-caption">Values, testimonials and carbon pages</div></div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">Process</span>
+  <h2 class="section-heading">Built around the buyer's questions</h2>
+  <ul class="steps-list">
+    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Buyer research and brief</h3><p>Talked to the sales team about the questions they field most from corporate leads. What do buyers ask first? What kills the deal? Used that to build a content brief. Every section had a job tied to a real objection or question.</p></div></li>
+    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>Messaging hierarchy</h3><p>Rewrote from the top down. The hero became about the outcome for the buyer's business, not what EcoTree plants. Benefit first, proof second, mechanism third. This order matters: buyers won't read the proof if the benefit didn't land.</p></div></li>
+    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Page architecture</h3><p>Restructured the full page sequence. Each section answers one question and passes the reader to the next. The CTA placement followed the logic: ask after you've earned it, not before.</p></div></li>
+    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Visual design</h3><p>Built on EcoTree's design system for consistency with the product. Clean, uncluttered layouts. Trust signals (client logos, case numbers, certifications) placed where doubt tends to appear.</p></div></li>
+    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>Handoff and launch</h3><p>Detailed Figma specs for every breakpoint. Close collaboration with the dev team through implementation. Measured performance starting from day one. The +48% / +55% / +19% numbers are nine months of live data.</p></div></li>
+  </ul>
+  <div class="image-pair" style="margin-top: 40px;">
+    <div class="image-block wide"><img src="b2b-process.jpg" alt="Seven stages, who owned each one and who reviewed it" loading="lazy" /><div class="image-caption">Seven stages, who owned each one and who reviewed it</div></div>
+    <div class="image-block wide"><img src="b2b-wireframes.jpg" alt="Sitemap: About us, Our solutions, Raise awareness" loading="lazy" /><div class="image-caption">Sitemap: About us, Our solutions, Raise awareness</div></div>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">Key insight</span>
+  <div class="insight-box">
+    <div class="insight-label">What made the difference</div>
+    <p>"The old site was written for people who already understood EcoTree. The new one is written for someone who's never heard of it and has three minutes to decide if it's worth a call. That's the actual audience."</p>
+  </div>
+</section>
+
+<section class="section container">
+  <span class="eyebrow">Learnings</span>
+  <h2 class="section-heading">What I took from this</h2>
+  <ul class="icon-list">
+    <li class="icon-item">
+      <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="icon-item-body"><h3>Messaging is design</h3><p>The biggest impact on conversion came from rewriting the copy, not changing the layout. Getting the message right before touching the visuals is the move.</p></div>
+    </li>
+    <li class="icon-item">
+      <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="icon-item-body"><h3>Sales is a research source</h3><p>The sales team knew exactly what buyers ask and what kills deals. That's better research than any survey. Talking to them first shaped everything that followed.</p></div>
+    </li>
+    <li class="icon-item">
+      <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="icon-item-body"><h3>Design system investment pays off</h3><p>Building on the component library meant the entire site was faster to design and cheaper to build. No one-offs, no inconsistencies to fix in QA.</p></div>
+    </li>
+  </ul>
+</section>
+
+<section class="next-project container">
+  <p class="next-label">Back to start</p>
+  <a href="index.html" class="next-link">
+    View all projects
+    <svg class="next-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); observer.unobserve(entry.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.metric').forEach(el => observer.observe(el));
+  const toggle = document.getElementById('osToggle');
+  const body = document.getElementById('osBody');
+  toggle.addEventListener('click', () => {
+    const open = body.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img alt="" />
+  <div class="lightbox-caption"></div>
+</div>
+<script>
+(function(){
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lightbox-caption');
+  function close(){ lb.classList.remove('open'); lbImg.classList.remove('full'); document.body.style.overflow=''; }
+  document.querySelectorAll('.image-block img, .hero-image img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+      var cap = img.parentElement.querySelector('.image-caption');
+      lbCap.textContent = cap ? cap.textContent : '';
+      lb.classList.add('open'); document.body.style.overflow='hidden';
+    });
+  });
+  lbImg.addEventListener('click', function(e){ e.stopPropagation(); lbImg.classList.toggle('full'); });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+</body>
+</html>
