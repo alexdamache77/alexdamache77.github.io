@@ -511,6 +511,15 @@
       .about-photo { aspect-ratio: 3/2; }
       .nav-links { display: none; }
     }
+    .contact-menu { position: fixed; z-index: 1000; width: 260px; padding: 8px; border-radius: 14px; background: rgba(24,24,24,0.985); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06); display: none; }
+    .contact-menu.open { display: block; animation: cmIn 0.15s ease; }
+    @keyframes cmIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .contact-menu-email { padding: 10px 12px 12px; font-size: 13px; color: var(--heading); border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; word-break: break-all; }
+    .contact-menu-email span { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-menu a, .contact-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px; border-radius: 8px; font: inherit; font-size: 14px; color: var(--body); background: none; border: 0; text-decoration: none; cursor: pointer; text-align: left; }
+    .contact-menu a:hover, .contact-menu button:hover, .contact-menu a:focus-visible, .contact-menu button:focus-visible { background: rgba(255,255,255,0.07); color: var(--heading); outline: none; }
+    .contact-menu .cm-primary { color: var(--accent); }
+    .contact-menu small { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -524,7 +533,7 @@
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="mailto:alexdamache1@gmail.com">Contact</a></li>
+        <li><a href="mailto:alexdamache1@gmail.com" data-contact aria-haspopup="menu">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -542,7 +551,7 @@
           <p class="hero-sub">7 years at EcoTree. Every project starts with a real problem and ends with a number that moved.</p>
           <div class="hero-links">
             <a href="#work" class="btn btn-primary">View work</a>
-            <a href="mailto:alexdamache1@gmail.com" class="btn btn-ghost">Get in touch</a>
+            <a href="mailto:alexdamache1@gmail.com" data-contact aria-haspopup="menu" class="btn btn-ghost">Get in touch</a>
             <a href="Alex-Damache-CV.pdf" download class="btn-cv">
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 6.5l3 3 3-3M2.5 11h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Download CV
@@ -685,7 +694,7 @@
           <p>I'm a Senior Product Designer based in Copenhagen. Since 2019 I've been at EcoTree International, where I run design solo: UX, UI, and the design system.</p>
           <p>I care about research. I've learned that the best interfaces come from really understanding the problem first: talking to users, digging into data, then sketching. Figma comes later.</p>
           <p>I also use AI heavily in my workflow, both for research and for building tools that make the design process faster.</p>
-          <a href="mailto:alexdamache1@gmail.com" class="btn btn-ghost">Get in touch</a>
+          <a href="mailto:alexdamache1@gmail.com" data-contact aria-haspopup="menu" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>
     </div>
@@ -697,7 +706,7 @@
       <span class="footer-name">Alex Damache · Copenhagen</span>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/alexdamache" target="_blank">LinkedIn</a>
-        <a href="mailto:alexdamache1@gmail.com">Email</a>
+        <a href="mailto:alexdamache1@gmail.com" data-contact aria-haspopup="menu">Email</a>
         <a href="tel:+4552799489">+45 52 79 94 89</a>
       </div>
     </div>
@@ -727,5 +736,39 @@
     document.querySelectorAll('.metric, .project-card').forEach(el => observer.observe(el));
   </script>
 
+
+<div class="contact-menu" id="contactMenu" role="menu" aria-label="Contact options">
+  <div class="contact-menu-email"><span>Email</span>alexdamache1@gmail.com</div>
+  <button type="button" class="cm-primary" data-copy role="menuitem">Copy email <small data-copy-state></small></button>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alexdamache1@gmail.com" target="_blank" rel="noopener" role="menuitem">Open in Gmail <small>↗</small></a>
+  <a href="https://outlook.office.com/mail/deeplink/compose?to=alexdamache1@gmail.com" target="_blank" rel="noopener" role="menuitem">Open in Outlook <small>↗</small></a>
+  <a href="mailto:alexdamache1@gmail.com" role="menuitem">Email app</a>
+</div>
+<script>
+(function(){
+  var EMAIL='alexdamache1@gmail.com', menu=document.getElementById('contactMenu'), state=menu.querySelector('[data-copy-state]'), opener=null;
+  function place(el){
+    var r=el.getBoundingClientRect(), w=menu.offsetWidth, h=menu.offsetHeight;
+    var left=Math.min(Math.max(16, r.left), window.innerWidth-w-16);
+    var top=r.bottom+8; if (top+h>window.innerHeight-16) top=Math.max(16, r.top-h-8);
+    menu.style.left=left+'px'; menu.style.top=top+'px';
+  }
+  function open(el){ opener=el; state.textContent=''; menu.classList.add('open'); place(el); el.setAttribute('aria-expanded','true'); menu.querySelector('[data-copy]').focus({preventScroll:true}); }
+  function close(){ menu.classList.remove('open'); if(opener){ opener.setAttribute('aria-expanded','false'); opener=null; } }
+  document.querySelectorAll('[data-contact]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); if (opener===el) close(); else { close(); open(el); } });
+  });
+  menu.addEventListener('click', function(e){ e.stopPropagation(); if (e.target.closest('a')) setTimeout(close, 50); });
+  menu.querySelector('[data-copy]').addEventListener('click', function(){
+    function done(){ state.textContent='Copied'; setTimeout(close, 900); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(EMAIL).then(done, fallback); else fallback();
+    function fallback(){ var t=document.createElement('textarea'); t.value=EMAIL; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(err){ state.textContent='Select above'; } t.remove(); }
+  });
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && opener){ var o=opener; close(); o.focus(); } });
+  window.addEventListener('scroll', function(){ if(opener) place(opener); }, {passive:true});
+  window.addEventListener('resize', function(){ if(opener) place(opener); });
+})();
+</script>
 </body>
 </html>
