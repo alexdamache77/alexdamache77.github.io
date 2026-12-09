@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Account Redesign · EcoTree · Alex Damache</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -21,6 +24,7 @@
     nav.scrolled { background: rgba(14,14,14,0.72); }
     nav .container { display: flex; justify-content: space-between; align-items: center; }
     .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-mark { width: 36px; height: 36px; flex-shrink: 0; }
     .nav-logo-name { font-size: 14px; font-weight: 500; color: var(--heading); letter-spacing: -0.01em; }
     .nav-back { font-size: 13px; color: var(--subtle); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
     .nav-back:hover { color: var(--heading); }
@@ -162,6 +166,17 @@
     .lightbox img.full { max-width: none; max-height: none; cursor: zoom-out; }
     .lightbox-close { position: fixed; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: #f0f0f0; font-size: 20px; line-height: 1; cursor: pointer; font-family: inherit; }
     .lightbox-caption { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #888; text-align: center; max-width: 90vw; }
+    .key-decision { margin-top: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(22,22,22,0.6); padding: 32px 34px; }
+    .key-decision .kd-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .key-decision .kd-statement { font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; color: var(--heading); letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 28px; max-width: 760px; }
+    .kd-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.07); border-top: 1px solid rgba(255,255,255,0.07); }
+    .kd-row { background: #121212; padding: 22px 26px 4px 0; }
+    .kd-row + .kd-row { padding-left: 26px; }
+    .key-decision .kd-row p.kd-row-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .key-decision .kd-row p { font-size: 15px; color: var(--body); line-height: 1.65; margin: 0; }
+    @media (max-width: 640px) { .key-decision { padding: 24px 22px; } .kd-rows { grid-template-columns: 1fr; } .kd-row + .kd-row { padding-left: 0; } }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
@@ -169,10 +184,7 @@
 <nav id="nav">
   <div class="container">
     <a href="index.html" class="nav-logo">
-      <svg width="22" height="22" viewBox="0 0 512 512" fill="none" aria-hidden="true">
-        <path d="M422.018 255.432C422.018 280.026 411.956 302.384 395.747 318.594C379.537 334.803 357.179 344.865 332.585 344.865H328.673L225.266 166H332.585C382.332 166 422.018 206.245 422.018 255.432Z" fill="white"/>
-        <path d="M296.812 345.424H90L193.406 166L205.144 186.122L296.812 345.424Z" fill="white"/>
-      </svg>
+      <svg class="nav-logo-mark" width="36" height="36" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#F4F5F7"/><g transform="translate(256 256) scale(0.9) translate(-256 -255.7)" fill="#232426"><path d="M422.018 255.432C422.018 280.026 411.956 302.384 395.747 318.594C379.537 334.803 357.179 344.865 332.585 344.865H328.673L225.266 166H332.585C382.332 166 422.018 206.245 422.018 255.432Z"/><path d="M296.812 345.424H90L193.406 166L205.144 186.122L296.812 345.424Z"/></g></svg>
       <span class="nav-logo-name">Alex Damache</span>
     </a>
     <a href="index.html" class="nav-back">
@@ -190,8 +202,8 @@
       <span class="tag">Product Redesign</span>
       <span class="tag">Design System</span>
     </div>
-    <h1>Account Redesign: the most visited page, far fewer support tickets.</h1>
-    <p class="hero-desc">A full redesign of EcoTree's account section, the most visited page in the product, used by tens of thousands of customers to manage their trees, track projects, and access certificates.</p>
+    <h1>Account Redesign: the most visited logged-in page, support tickets close to zero.</h1>
+    <p class="hero-desc">A full redesign of EcoTree's account section, the most visited page once customers log in, where they manage their trees, track projects, and access certificates.</p>
 
     <div class="one-sentence">
       <button class="one-sentence-toggle" id="osToggle" aria-expanded="false">
@@ -204,7 +216,7 @@
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
           In one sentence
         </div>
-        <p>EcoTree's account page was the most visited in the product and the most broken. We rebuilt it from scratch: new structure, new navigation, fully aligned with the design system. Certificate support tickets dropped significantly.</p>
+        <p>EcoTree's account page was the most visited page behind the login, and one of the most broken. We rebuilt it from scratch: new structure, new navigation, fully aligned with the design system. Certificate support tickets dropped close to zero, and customers now get the tree and forest information they asked for.</p>
       </div>
     </div>
   </div>
@@ -224,8 +236,8 @@
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 10.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         Support tickets
       </div>
-      <div class="stat-value">↓ Dropped</div>
-      <div class="stat-sub">Far fewer certificate complaints after launch</div>
+      <div class="stat-value">~0</div>
+      <div class="stat-sub">Certificate tickets after launch, down from one of the most common</div>
     </div>
     <div class="stat-item">
       <div class="stat-icon-label">
@@ -233,23 +245,23 @@
         Ranking
       </div>
       <div class="stat-value">#1</div>
-      <div class="stat-sub">Most visited page in the product</div>
+      <div class="stat-sub">Most visited page once logged in</div>
     </div>
     <div class="stat-item">
       <div class="stat-icon-label">
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 12c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        Users
+        Survey
       </div>
-      <div class="stat-value">10k+</div>
-      <div class="stat-sub">Customers using it daily</div>
+      <div class="stat-value">5/5</div>
+      <div class="stat-sub">Design rating after launch</div>
     </div>
     <div class="stat-item">
       <div class="stat-icon-label">
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        Tests run
+        Research
       </div>
-      <div class="stat-value">8+</div>
-      <div class="stat-sub">Usability tests across the project</div>
+      <div class="stat-value">Interviews</div>
+      <div class="stat-sub">with current customers, before any design</div>
     </div>
   </div>
 </section>
@@ -257,10 +269,10 @@
 <section class="section container">
   <span class="eyebrow">Impact</span>
   <div class="metrics-grid">
-    <div class="metric"><div class="metric-value">↓ Tickets</div><div class="metric-label">certificate support tickets dropped significantly after launch. They used to be one of the most common complaints</div></div>
+    <div class="metric"><div class="metric-value">~0</div><div class="metric-label">certificate support tickets after launch, close to zero. They used to be one of the most common complaints</div></div>
     <div class="metric"><div class="metric-value">5/5</div><div class="metric-label">design quality rating in post-launch customer survey</div></div>
-    <div class="metric"><div class="metric-value">#1</div><div class="metric-label">most visited page in the product, used daily by tens of thousands of customers</div></div>
-    <div class="metric"><div class="metric-value">8+</div><div class="metric-label">usability tests run: referral, certificates, CO2 tracking, gift flows and more</div></div>
+    <div class="metric"><div class="metric-value">Info gap closed</div><div class="metric-label">customers stopped complaining about missing information on their trees and forests. Session recordings show them using the map and tree pages</div></div>
+    <div class="metric"><div class="metric-value">Validated</div><div class="metric-label">new and redesigned pages went through usability tests on Lyssna before launch</div></div>
   </div>
 </section>
 
@@ -281,15 +293,15 @@
   <div class="features-grid">
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="feature-text"><h3>UX Research</h3><p>Surveys, usability testing, Mouseflow session analysis, CSM interviews, UX audit</p></div>
+      <div class="feature-text"><h3>UX Research</h3><p>Customer interviews, usability testing on Lyssna, work with customer support, session recordings</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Information Architecture</h3><p>Full sitemap restructure, card sorting validation, navigation hierarchy redesign</p></div>
+      <div class="feature-text"><h3>Information Architecture</h3><p>Full sitemap restructure and navigation hierarchy redesign</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Wireframing & Prototyping</h3><p>Low and high-fidelity prototypes tested across 8+ rounds with real users</p></div>
+      <div class="feature-text"><h3>Wireframing & Prototyping</h3><p>Prototypes of new and redesigned pages, usability tested on Lyssna</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg></div>
@@ -297,7 +309,7 @@
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Team Leadership</h3><p>Led a team of 3 across Paris and Copenhagen, coordinating remotely with 2 weeks on-site</p></div>
+      <div class="feature-text"><h3>Team Leadership</h3><p>Led design in a team of three across Paris and Copenhagen</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="4" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.3 6L8.4 5M7.3 8l1.1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
@@ -321,6 +333,10 @@
     </li>
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#ff6060" stroke-width="1.5"/><path d="M7 5v2.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="icon-item-body"><h3>Not enough about their trees and forests</h3><p>In interviews, customers told us they wanted more information about their trees, easy to reach, plus details about the forest and a map that's simple to use. The old account gave them very little of that.</p></div>
+    </li>
+    <li class="icon-item">
+      <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#ff6060" stroke-width="1.5"/><path d="M7 5v2.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
       <div class="icon-item-body"><h3>Visually inconsistent and disconnected from the design system</h3><p>Mixed colors, misaligned components, no connection to EcoTree's visual language. The page looked like a different product.</p></div>
     </li>
   </ul>
@@ -331,36 +347,35 @@
 
 <section class="section container">
   <span class="eyebrow">The decision</span>
-  <div class="decision-block">
-    <div class="decision-label">
-      <span class="decision-badge bad">✕ The quick fix</span>
-      <span class="decision-badge good">✓ The decision that made impact</span>
-    </div>
-    <div class="decision-compare">
-      <div class="decision-col bad-col">
-        <p class="decision-col-label">The quick fix</p>
-        <p class="decision-col-text">Restyle the existing pages. Add better spacing, fix the colors, make it look cleaner. Ship it and move on.</p>
-      </div>
-      <div class="decision-col good-col">
-        <p class="decision-col-label">The decision that made impact</p>
-        <p class="decision-col-text">Restructure the information architecture first. Fix how users navigate before touching a single visual. The certificates weren't a styling problem. They were a navigation problem.</p>
-      </div>
+  <div class="key-decision">
+    <p class="kd-label">Key decision</p>
+    <p class="kd-statement">Rebuild the account around what customers wanted to see, before touching a single visual.</p>
+    <div class="kd-rows">
+      <div class="kd-row"><p class="kd-row-label">Why</p><p>Two sources pointed the same way. Customer support's complaints showed people couldn't find their certificates. Interviews showed what they expected from their account: more about their trees, easy to reach, information about the forest, and a map that's simple to use.</p></div>
+      <div class="kd-row"><p class="kd-row-label">What it took</p><p>Interviews and time with customer support before any UI work, then usability tests on Lyssna for the new and redesigned pages to check they held up.</p></div>
     </div>
   </div>
   <div class="image-pair" style="margin-top: 40px;">
     <div class="image-block wide"><img src="img-sitemap.jpg" alt="New structure for the account" loading="lazy" /><div class="image-caption">New structure for the account</div></div>
     <div class="image-block wide"><img src="img-trees.jpg" alt="The new overview: trees, carbon credits and biodiversity in one place" loading="lazy" /><div class="image-caption">The new overview: trees, carbon credits and biodiversity in one place</div></div>
   </div>
+  <div class="image-block video-block" style="margin-top: 24px;">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/ff5-vcHxA18?rel=0" title="Video from the EcoTree account dashboard" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="image-caption">Video from the account dashboard</div>
+  </div>
+
 </section>
 
 <section class="section container">
   <span class="eyebrow">Process</span>
   <h2 class="section-heading">Structure first, visuals second</h2>
   <ul class="steps-list">
-    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Research</h3><p>Stakeholder interviews, competitor benchmarking, a full UX audit of the existing platform, and user interviews. We also used Mouseflow session recordings and CSM feedback to find exactly where users were dropping off.</p></div></li>
-    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>New sitemap</h3><p>Completely reorganised the information architecture. Fewer redundant paths, clearer sections, certificates surfaced at the top level, not buried three clicks deep.</p></div></li>
-    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Card sorting</h3><p>Validated the new structure with real users before building anything. Made sure the categories matched how customers actually think about their account, not how we thought they should.</p></div></li>
-    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Wireframes and usability testing</h3><p>Multiple rounds of prototype tests: 8+ tests covering referral, certificates, CO2 tracking, gift flows, and more. Iterated until users could complete every key task without guidance.</p></div></li>
+    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Customer interviews</h3><p>Interviewed current customers about what they needed from their account. They wanted more about their trees, easy to reach, information about the forest, and a map that's simple to use.</p></div></li>
+    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>Working with customer support</h3><p>Went through the complaints customer support received and worked out with them how to solve each problem. Certificates were the one that came up most.</p></div></li>
+    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>New sitemap</h3><p>Reorganised the information architecture around what we learned. Fewer redundant paths, clearer sections, certificates at the top level instead of buried three clicks deep, and room for tree and forest information.</p></div></li>
+    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Usability tests</h3><p>Ran usability tests on Lyssna for the new pages and the redesigned ones, and changed the designs based on what the tests showed.</p></div></li>
     <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>UI built on the design system</h3><p>Final designs used EcoTree's component library throughout. The dashboard finally felt like part of the same product as the rest of the site, and the dev team could move faster because of it.</p></div></li>
   </ul>
   <div class="image-pair" style="margin-top: 40px;">
@@ -373,8 +388,9 @@
 
 <section class="section container">
   <span class="eyebrow">Research</span>
-  <h2 class="section-heading">Support tickets as research data</h2>
-  <p>Certificate complaints showing up repeatedly in support tickets was the clearest signal we had. We didn't need a user interview to know something was broken. It was already in the data.</p>
+  <h2 class="section-heading">What was broken, and what was missing</h2>
+  <p>Customer support showed us what was broken. Certificates came up again and again in the complaints they received. Interviews showed us what was missing. Customers wanted to know more about their trees and the forest they belong to, and they wanted it easy to find, with a map that's simple to use.</p>
+  <p>After launch, session recordings showed people using the new map and tree pages, and complaints about missing project information stopped coming in.</p>
   <div class="insight-box">
     <div class="insight-label">Key insight</div>
     <p>"The sitemap had grown organically for years. We weren't redesigning a page. We were untangling a structure that nobody had intentionally designed in the first place."</p>
@@ -391,15 +407,15 @@
   <ul class="icon-list">
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Fix the structure before the visuals</h3><p>The sitemap and card sorting work was what actually moved the needle. The drop in certificate tickets came from navigation decisions, not design polish.</p></div>
+      <div class="icon-item-body"><h3>Fix the structure before the visuals</h3><p>The new sitemap was what actually moved the needle. The drop in certificate tickets came from navigation decisions, not design polish.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Support tickets are underrated research data</h3><p>The certificate complaints gave us a direct, measurable problem to solve. When something keeps showing up in tickets, that's your brief.</p></div>
+      <div class="icon-item-body"><h3>Complaints show what's broken, interviews show what's missing</h3><p>Customer support told us where people got stuck. Only interviews told us what they wanted from the account in the first place. The redesign needed both.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Test at wireframe stage, not after high-fidelity</h3><p>We caught navigation issues early that would have been expensive to fix later. The 8 usability tests were the reason the final design worked on day one.</p></div>
+      <div class="icon-item-body"><h3>Test new and redesigned pages alike</h3><p>A redesigned page can break habits people already have, so it needs the same testing as a brand new one.</p></div>
     </li>
   </ul>
 </section>

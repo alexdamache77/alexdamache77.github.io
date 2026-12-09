@@ -163,6 +163,8 @@
     .key-decision .kd-row p.kd-row-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .key-decision .kd-row p { font-size: 15px; color: var(--body); line-height: 1.65; margin: 0; }
     @media (max-width: 640px) { .key-decision { padding: 24px 22px; } .kd-rows { grid-template-columns: 1fr; } .kd-row + .kd-row { padding-left: 0; } }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
@@ -342,6 +344,13 @@
     <div class="image-block"><img src="gift-mobile.jpg" alt="Mobile: sending mode, dashboard and theme steps" loading="lazy" /><div class="image-caption">Mobile: sending mode, dashboard and theme steps</div></div>
     <div class="image-block"><img src="gift-features.jpg" alt="Continue later saves a draft, and every gift shows its status" loading="lazy" /><div class="image-caption">Continue later saves a draft, and every gift shows its status</div></div>
   </div>
+  <div class="image-block video-block" style="margin-top: 24px;">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/Q_pElwvh6eM?rel=0" title="Video of the EcoTree gift flow" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="image-caption">Video of the gift flow</div>
+  </div>
+
 </section>
 
 <section class="section container">
@@ -353,6 +362,7 @@
     <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Wireframes and testing</h3><p>Translated the new flow into wireframes with Melina. Tested early with users to validate that the step structure made sense before touching visual design. Iterated based on feedback.</p></div></li>
     <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>UI design</h3><p>Built on EcoTree's design system: clean layouts, one primary CTA per screen, nature-inspired visuals. Designed desktop and mobile in parallel to avoid late-stage adaptation work. Added save as draft, so people can stop and continue later.</p></div></li>
     <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>Gift purchase flow and A/B test</h3><p>Built gifting as its own purchase flow, so people can buy and gift in one go. A/B tested it against the old buy-then-gift path, and the new flow won with more conversions.</p></div></li>
+    <li class="step-item"><span class="step-num">06</span><div class="step-body"><h3>Remembrance gifts</h3><p>After a customer complaint, separated "in memory of" from the person receiving the gift, and rewrote the card copy to be more sensitive. Added a choice for who receives the harvest proceeds. The screen was approved, and it now works for joyful occasions too.</p></div></li>
   </ul>
   <div class="image-pair" style="margin-top: 40px;">
     <div class="image-block wide"><img src="gift-flow.jpg" alt="The new user flow, one decision per step" loading="lazy" /><div class="image-caption">The new user flow, one decision per step</div></div>
@@ -364,7 +374,7 @@
 <section class="section container">
   <span class="eyebrow">Research</span>
   <h2 class="section-heading">What the best gifting flows had in common</h2>
-  <p>The pattern was consistent across IKEA, Apple, and Duolingo: one screen, one task. The moment you ask users to make more than one decision at once, you start losing them.</p>
+  <p>The pattern was consistent across Duolingo and the other flows we looked at: one screen, one task. The moment you ask users to make more than one decision at once, you start losing them.</p>
   <div class="insight-box">
     <div class="insight-label">Key insight</div>
     <p>"The old flow wasn't confusing because it was complicated. It was confusing because it asked users to hold too many things in their head at once. Splitting decisions across steps made the same content feel simple."</p>

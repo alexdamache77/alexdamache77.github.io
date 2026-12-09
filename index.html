@@ -97,7 +97,7 @@
     /* ── Hero ── */
     .hero {
       position: relative;
-      padding: 140px 0 80px;
+      padding: 136px 0 104px;
       overflow: hidden;
     }
 
@@ -122,14 +122,15 @@
 
     .hero-layout {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 56px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 96px);
       align-items: center;
     }
 
     .hero-photo {
-      width: 200px;
-      height: 200px;
+      width: min(100%, 300px);
+      aspect-ratio: 1;
+      justify-self: end;
       border-radius: 50%;
       overflow: hidden;
       background: #111;
@@ -164,7 +165,7 @@
       animation: fadeUp 0.6s ease forwards 0.2s;
     }
     .hero h1 {
-      font-size: clamp(30px, 4.5vw, 48px);
+      font-size: clamp(34px, 5vw, 60px);
       font-weight: 600;
       color: var(--heading);
       line-height: 1.12;
@@ -175,9 +176,9 @@
       animation: fadeUp 0.6s ease forwards 0.3s;
     }
     .hero-sub {
-      font-size: 16px;
+      font-size: 18px;
       color: var(--subtle);
-      max-width: 420px;
+      max-width: 34em;
       line-height: 1.55;
       margin-bottom: 32px;
       opacity: 0;
@@ -194,14 +195,19 @@
     }
 
     @media (max-width: 640px) {
+      .hero { padding: 112px 0 72px; }
       .hero-layout {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 28px;
       }
       .hero-photo {
-        width: 120px;
-        height: 120px;
+        order: -1;
+        width: 112px;
+        justify-self: start;
       }
+      .hero-sub { font-size: 16px; }
+      .hero-links .btn { flex: 1 1 0; justify-content: center; }
+      .hero-links .btn-cv { flex: 1 1 100%; justify-content: center; }
     }
     .btn {
       display: inline-flex;
@@ -542,9 +548,6 @@
   <section class="hero">
     <div class="container">
       <div class="hero-layout">
-        <div class="hero-photo">
-          <img src="Alex-Damache.jpg" alt="Alex Damache" />
-        </div>
         <div class="hero-content">
           <p class="hero-eyebrow">Senior Product Designer · Copenhagen</p>
           <h1>I design products with measurable impact.</h1>
@@ -557,6 +560,9 @@
               Download CV
             </a>
           </div>
+        </div>
+        <div class="hero-photo">
+          <img src="Alex-Damache.jpg" alt="Alex Damache" />
         </div>
       </div>
     </div>
@@ -572,16 +578,16 @@
           <div class="metric-label">of new customers use guest checkout, adopted within 2 months of launch</div>
         </div>
         <div class="metric">
-          <div class="metric-value"><span>5</span>/5</div>
-          <div class="metric-label">design quality rating in post-launch survey across EcoTree product</div>
+          <div class="metric-value"><span>86%</span></div>
+          <div class="metric-label">of guests who start checkout reach payment, with no account step in the way</div>
         </div>
         <div class="metric">
           <div class="metric-value">~<span>0</span></div>
           <div class="metric-label">certificate support tickets after the account redesign, close to zero. They used to be a frequent complaint</div>
         </div>
         <div class="metric">
-          <div class="metric-value"><span>#1</span></div>
-          <div class="metric-label">most visited page redesigned: account section used by tens of thousands of customers</div>
+          <div class="metric-value"><span>A/B</span></div>
+          <div class="metric-label">test won by the new gift purchase flow, with more conversions than buying first and gifting later</div>
         </div>
       </div>
     </div>
@@ -606,7 +612,7 @@
             <span class="project-title">Account Redesign</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">The most visited page, rebuilt. Certificate support tickets dropped close to zero.</p>
+          <p class="project-desc">The most visited logged-in page, rebuilt. Certificate support tickets dropped close to zero.</p>
           </div>
         </a>
 
@@ -657,7 +663,7 @@
             <span class="project-title">EcoTree Design System</span>
             <span class="project-arrow">↗</span>
           </div>
-          <p class="project-desc">One component library, one token system. Used across every EcoTree product.</p>
+          <p class="project-desc">One component library, plus the conventions, workflow and accessibility rules that keep every EcoTree product consistent.</p>
           </div>
         </a>
 
@@ -691,9 +697,10 @@
         </div>
         <div class="about-text">
           <h2>About me</h2>
-          <p>I'm a Senior Product Designer based in Copenhagen. Since 2019 I've been at EcoTree International, where I run design solo: UX, UI, and the design system.</p>
-          <p>I care about research. I've learned that the best interfaces come from really understanding the problem first: talking to users, digging into data, then sketching. Figma comes later.</p>
-          <p>I also use AI heavily in my workflow, both for research and for building tools that make the design process faster.</p>
+          <p>I'm a Senior Product Designer in Copenhagen. Since 2019 I've been at EcoTree International, first leading a small design team and now running design on my own across the shop, customer accounts, B2B and the design system.</p>
+          <p>I back decisions with data. PostHog shows me what people do, Lyssna tests and surveys show me why, and customer support shows me what goes wrong. Sometimes the data says don't redesign, and I'll argue for that too.</p>
+          <p>Every design I hand over has been checked against the messy cases: long translations, large prices in Danish kroner, different number formats. Accessibility is part of every decision, because many EcoTree customers are older.</p>
+          <p>I use AI deliberately. It takes on the research legwork and the repetitive production, which lets me spend my time as a strategist instead of moving pixels.</p>
           <a href="mailto:alexdamache1@gmail.com" data-contact aria-haspopup="menu" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>

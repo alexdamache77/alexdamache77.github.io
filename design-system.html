@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design System · EcoTree · Alex Damache</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -21,6 +24,7 @@
     nav.scrolled { background: rgba(14,14,14,0.72); }
     nav .container { display: flex; justify-content: space-between; align-items: center; }
     .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-mark { width: 36px; height: 36px; flex-shrink: 0; }
     .nav-logo-name { font-size: 14px; font-weight: 500; color: var(--heading); letter-spacing: -0.01em; }
     .nav-back { font-size: 13px; color: var(--subtle); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
     .nav-back:hover { color: var(--heading); }
@@ -146,6 +150,15 @@
     .lightbox img.full { max-width: none; max-height: none; cursor: zoom-out; }
     .lightbox-close { position: fixed; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: #f0f0f0; font-size: 20px; line-height: 1; cursor: pointer; font-family: inherit; }
     .lightbox-caption { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #888; text-align: center; max-width: 90vw; }
+    .key-decision { margin-top: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(22,22,22,0.6); padding: 32px 34px; }
+    .key-decision .kd-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .key-decision .kd-statement { font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; color: var(--heading); letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 28px; max-width: 760px; }
+    .kd-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.07); border-top: 1px solid rgba(255,255,255,0.07); }
+    .kd-row { background: #121212; padding: 22px 26px 4px 0; }
+    .kd-row + .kd-row { padding-left: 26px; }
+    .key-decision .kd-row p.kd-row-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .key-decision .kd-row p { font-size: 15px; color: var(--body); line-height: 1.65; margin: 0; }
+    @media (max-width: 640px) { .key-decision { padding: 24px 22px; } .kd-rows { grid-template-columns: 1fr; } .kd-row + .kd-row { padding-left: 0; } }
   </style>
 </head>
 <body>
@@ -153,10 +166,7 @@
 <nav id="nav">
   <div class="container">
     <a href="index.html" class="nav-logo">
-      <svg width="22" height="22" viewBox="0 0 512 512" fill="none" aria-hidden="true">
-        <path d="M422.018 255.432C422.018 280.026 411.956 302.384 395.747 318.594C379.537 334.803 357.179 344.865 332.585 344.865H328.673L225.266 166H332.585C382.332 166 422.018 206.245 422.018 255.432Z" fill="white"/>
-        <path d="M296.812 345.424H90L193.406 166L205.144 186.122L296.812 345.424Z" fill="white"/>
-      </svg>
+      <svg class="nav-logo-mark" width="36" height="36" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#F4F5F7"/><g transform="translate(256 256) scale(0.9) translate(-256 -255.7)" fill="#232426"><path d="M422.018 255.432C422.018 280.026 411.956 302.384 395.747 318.594C379.537 334.803 357.179 344.865 332.585 344.865H328.673L225.266 166H332.585C382.332 166 422.018 206.245 422.018 255.432Z"/><path d="M296.812 345.424H90L193.406 166L205.144 186.122L296.812 345.424Z"/></g></svg>
       <span class="nav-logo-name">Alex Damache</span>
     </a>
     <a href="index.html" class="nav-back">
@@ -172,10 +182,10 @@
       <span class="tag tag-accent">EcoTree</span>
       <span class="tag">Design Systems</span>
       <span class="tag">Figma</span>
-      <span class="tag">Tokens</span>
+      <span class="tag">Accessibility</span>
     </div>
-    <h1>Design System: one library, every EcoTree product.</h1>
-    <p class="hero-desc">Built EcoTree's first shared component library and token system from scratch. It's now used across the full product suite: web app, B2B site, and mobile.</p>
+    <h1>Design System: one library, and the rules that keep it consistent.</h1>
+    <p class="hero-desc">Built and maintained EcoTree's shared design system in Figma: an atomic component library, documented conventions, and a file structure and handoff workflow the whole team now uses.</p>
 
     <div class="one-sentence">
       <button class="one-sentence-toggle" id="osToggle" aria-expanded="false">
@@ -188,7 +198,7 @@
           <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.65" fill="currentColor"/></svg>
           In one sentence
         </div>
-        <p>EcoTree had no shared design language. Every product looked slightly different and every new feature meant rebuilding components from scratch. I created a single component library and token system that the whole team now builds on, cutting design time and making the product look like one thing.</p>
+        <p>As the senior designer across every EcoTree product, I needed one source of truth. I built an atomic component library in Figma, documented the conventions behind the small decisions, reorganised how the team's files move from work in progress to handoff, and ran an accessibility audit across ecotree.green.</p>
       </div>
     </div>
   </div>
@@ -209,23 +219,23 @@
         Coverage
       </div>
       <div class="stat-value">Every product</div>
-      <div class="stat-sub">Web app, B2B site, mobile</div>
+      <div class="stat-sub">Shop, accounts and B2B site</div>
     </div>
     <div class="stat-item">
       <div class="stat-icon-label">
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        Tokens
+        Library
       </div>
-      <div class="stat-value">1 system</div>
-      <div class="stat-sub">Colors, type, spacing, radii</div>
+      <div class="stat-value">Atomic</div>
+      <div class="stat-sub">Atoms, molecules, organisms</div>
     </div>
     <div class="stat-item">
       <div class="stat-icon-label">
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Adoption
+        Workflow
       </div>
-      <div class="stat-value">Full team</div>
-      <div class="stat-sub">Designers and developers</div>
+      <div class="stat-value">Shared</div>
+      <div class="stat-sub">WIP, In Review, Archive</div>
     </div>
     <div class="stat-item">
       <div class="stat-icon-label">
@@ -233,7 +243,7 @@
         Built in
       </div>
       <div class="stat-value">Figma</div>
-      <div class="stat-sub">Variables, components, auto-layout</div>
+      <div class="stat-sub">Components, variants, auto-layout</div>
     </div>
   </div>
 </section>
@@ -241,10 +251,10 @@
 <section class="section container">
   <span class="eyebrow">Impact</span>
   <div class="metrics-grid">
-    <div class="metric"><div class="metric-value">1 source</div><div class="metric-label">of truth for all visual decisions, no more diverging styles across products</div></div>
-    <div class="metric"><div class="metric-value">Faster</div><div class="metric-label">design: new features built on existing components, not rebuilt from scratch each time</div></div>
-    <div class="metric"><div class="metric-value">Easier</div><div class="metric-label">dev handoff: tokens map directly to code variables, reducing back-and-forth</div></div>
-    <div class="metric"><div class="metric-value">Consistent</div><div class="metric-label">product: every surface looks and feels like EcoTree, not three different apps</div></div>
+    <div class="metric"><div class="metric-value">1 source</div><div class="metric-label">of truth for colours, type and components, so styles stop drifting between products</div></div>
+    <div class="metric"><div class="metric-value">16px</div><div class="metric-label">minimum text size and no hover-only interactions, set after an accessibility audit for EcoTree's often older audience</div></div>
+    <div class="metric"><div class="metric-value">1 workflow</div><div class="metric-label">for every file: the same naming and the same path from work in progress to review, handoff and archive</div></div>
+    <div class="metric"><div class="metric-value">Stress-tested</div><div class="metric-label">every design checked against long translations, worst-case DKK prices and locale formatting before handoff</div></div>
   </div>
 </section>
 
@@ -252,9 +262,9 @@
   <span class="eyebrow">Overview</span>
   <div class="project-info">
     <div class="info-item"><div class="info-label">Company</div><div class="info-value">EcoTree International</div></div>
-    <div class="info-item"><div class="info-label">Scope</div><div class="info-value">Full design system build</div></div>
+    <div class="info-item"><div class="info-label">Scope</div><div class="info-value">Library, conventions, workflow and accessibility</div></div>
     <div class="info-item"><div class="info-label">My Role</div><div class="info-value">Head of Design, sole owner</div></div>
-    <div class="info-item"><div class="info-label">Tool</div><div class="info-value">Figma (Variables + Components)</div></div>
+    <div class="info-item"><div class="info-label">Tool</div><div class="info-value">Figma</div></div>
     <div class="info-item"><div class="info-label">Status</div><div class="info-value">Live and actively maintained</div></div>
   </div>
 </section>
@@ -265,67 +275,59 @@
   <div class="features-grid">
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="2.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/><rect x="7.5" y="7.5" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="1.3"/></svg></div>
-      <div class="feature-text"><h3>Token Architecture</h3><p>Defined the full token system (primitive, semantic, and component-level), mapped to design and code</p></div>
+      <div class="feature-text"><h3>Conventions</h3><p>Documented the rules for empty states, tooltips, pagination, circle icons and spacing, so the same situation looks the same everywhere</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Component Library</h3><p>Built and documented every component (buttons, forms, cards, navigation) with variants and states</p></div>
+      <div class="feature-text"><h3>Component Library</h3><p>Cleaned up and structured the library from colours and type up to atoms, molecules and organisms, with variants and states</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 10.5h10M4 10.5V5.5M7 10.5V3M10 10.5V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Figma Variables</h3><p>Used Figma Variables for theming and responsive tokens, connected directly to the component library</p></div>
+      <div class="feature-text"><h3>Figma Workflow</h3><p>A new file structure (WIP, In Review, Archive), naming conventions and a handoff workflow, introduced in a session with the team</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Documentation</h3><p>Wrote usage guidelines for every component: when to use it, when not to, dos and don'ts</p></div>
+      <div class="feature-text"><h3>Accessibility</h3><p>An audit across ecotree.green covering ARIA, contrast and WCAG, plus defaults for an older audience</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="4" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.3 6L8.4 5M7.3 8l1.1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-      <div class="feature-text"><h3>Dev Handoff</h3><p>Mapped design tokens to CSS variables and worked with engineering to align naming conventions</p></div>
+      <div class="feature-text"><h3>Edge-case Testing</h3><p>A standard stress test before handoff: long translations, worst-case DKK prices and locale formatting</p></div>
     </div>
     <div class="feature-item">
       <div class="feature-icon"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="feature-text"><h3>Governance</h3><p>Set up a process for requesting new components, reviewing changes, and versioning, so the system actually stays up to date</p></div>
+      <div class="feature-text"><h3>Dev Handoff</h3><p>Files that are clearly marked as ready, so developers always know which version to build</p></div>
     </div>
   </div>
 </section>
 
 <section class="section container">
   <span class="eyebrow">The problem</span>
-  <h2 class="section-heading">Every product looked like a different company</h2>
-  <p>When you're the only senior designer covering multiple products, inconsistency creeps in fast. Buttons had four different border radii. Colour wasn't systematic. Each new feature meant recreating components that already existed somewhere else in slightly different form.</p>
+  <h2 class="section-heading">Small decisions, made differently every time</h2>
+  <p>When one senior designer covers the shop, the customer accounts and the B2B site, the small decisions add up. What an empty list shows, where a tooltip goes, how pagination works. Without written rules, every new screen answered those questions again, slightly differently.</p>
   <ul class="icon-list">
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 10.5v.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-      <div class="icon-item-body"><h3>No shared source of truth</h3><p>Designers worked from their own files. No shared library meant every project started from scratch and diverged from everything else.</p></div>
+      <div class="icon-item-body"><h3>No clear path from draft to handoff</h3><p>Without a shared file structure and naming, it wasn't always obvious which designs were final and which were still in progress.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10l3-3 2 2 5-5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Inconsistency across surfaces</h3><p>The web app, the B2B site, and the mobile app all used different spacing, type scales, and colour values. Users felt it even if they couldn't name it.</p></div>
+      <div class="icon-item-body"><h3>Patterns without rules</h3><p>Empty states, tooltips, pagination and icons were designed case by case, so the same situation could look different on two pages.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4.5" stroke="#ff6060" stroke-width="1.5"/><path d="M7 5v2.5" stroke="#ff6060" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-      <div class="icon-item-body"><h3>Slow handoff to development</h3><p>Without documented components, developers had to interpret designs case by case. This created drift between design and production.</p></div>
+      <div class="icon-item-body"><h3>Designs that only worked in the ideal case</h3><p>A layout can look fine in English with a short euro price and break in German, or with a large DKK amount. Those cases need checking before development, not after.</p></div>
     </li>
   </ul>
 </section>
 
 <section class="section container">
   <span class="eyebrow">The decision</span>
-  <div class="decision-block">
-    <div class="decision-label">
-      <span class="decision-badge bad">✕ The quick fix</span>
-      <span class="decision-badge good">✓ The decision that made impact</span>
-    </div>
-    <div class="decision-compare">
-      <div class="decision-col bad-col">
-        <p class="decision-col-label">The quick fix</p>
-        <p class="decision-col-text">Create a shared Figma file with the most common components. Update it when someone asks. Hope the team uses it.</p>
-      </div>
-      <div class="decision-col good-col">
-        <p class="decision-col-label">The decision that made impact</p>
-        <p class="decision-col-text">Build it with tokens first: primitive values that semantic tokens reference, which component tokens then consume. Document every component properly. Set up a governance process so it stays current. Make it the default, not an option.</p>
-      </div>
+  <div class="key-decision">
+    <p class="kd-label">Key decision</p>
+    <p class="kd-statement">Write down the rules, not just the components.</p>
+    <div class="kd-rows">
+      <div class="kd-row"><p class="kd-row-label">Why</p><p>A component library tells people what to use. It doesn't say what to show in an empty list, how to handle a long translation, or what replaces hover on a touch screen. Those were the decisions that kept drifting.</p></div>
+      <div class="kd-row"><p class="kd-row-label">What it took</p><p>Documenting the conventions, reorganising the team's Figma files and handoff, an accessibility audit across ecotree.green, and a stress test every design goes through before handoff.</p></div>
     </div>
   </div>
   <div class="image-pair" style="margin-top: 40px;">
@@ -335,13 +337,13 @@
 
 <section class="section container">
   <span class="eyebrow">Process</span>
-  <h2 class="section-heading">Tokens first, components second</h2>
+  <h2 class="section-heading">From library to shared habits</h2>
   <ul class="steps-list">
-    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Audit existing styles</h3><p>Inventoried every colour, type style, spacing value, and component across the main products. The audit revealed the full scope of inconsistency, and also showed which patterns were worth keeping.</p></div></li>
-    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>Define the token system</h3><p>Built a three-tier token architecture: primitive tokens (the raw values), semantic tokens (what they mean), and component tokens (what they do). This structure means you can retheme the entire product by changing a small number of values.</p></div></li>
-    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Build the component library</h3><p>Created every component in Figma with full variant support: size, state, theme. Used Figma Variables for theming. Documented each one with usage guidelines and annotated edge cases.</p></div></li>
-    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Align with engineering</h3><p>Mapped every design token to a CSS variable with the same naming convention. Worked with the dev team to adopt the system in code. The design and production layers now speak the same language.</p></div></li>
-    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>Governance and maintenance</h3><p>Set up a lightweight process: how to request a new component, how changes get reviewed, how the library gets versioned. The system is actively used and maintained. It didn't get abandoned after launch.</p></div></li>
+    <li class="step-item"><span class="step-num">01</span><div class="step-body"><h3>Clean up the library</h3><p>Cleaned up the existing components and structured the library from colours and type up to atoms, molecules and organisms.</p></div></li>
+    <li class="step-item"><span class="step-num">02</span><div class="step-body"><h3>Document the conventions</h3><p>Wrote down how empty states, tooltips, pagination, circle icons and spacing work, so nobody has to reinvent them.</p></div></li>
+    <li class="step-item"><span class="step-num">03</span><div class="step-body"><h3>Reorganise Figma</h3><p>Introduced a new file structure (WIP, In Review, Archive), naming conventions and a handoff workflow, and ran a session with the team so everyone works the same way.</p></div></li>
+    <li class="step-item"><span class="step-num">04</span><div class="step-body"><h3>Audit accessibility</h3><p>Audited ecotree.green for ARIA, contrast and WCAG issues. Set defaults for EcoTree's often older audience: text never below 16px, and no interactions that only work on hover.</p></div></li>
+    <li class="step-item"><span class="step-num">05</span><div class="step-body"><h3>Stress-test before handoff</h3><p>Every design is checked against long translations, worst-case DKK prices and locale number formatting before it goes to development.</p></div></li>
   </ul>
   <div class="image-pair" style="margin-top: 40px;">
     <div class="image-block"><img src="ds-colors.jpg" alt="Colour tokens" loading="lazy" /><div class="image-caption">Colour tokens</div></div>
@@ -356,7 +358,7 @@
   <span class="eyebrow">Key insight</span>
   <div class="insight-box">
     <div class="insight-label">What made it stick</div>
-    <p>"A design system only works if it's easier to use than not to. I focused on making the components genuinely faster to work with than building from scratch. Once that was true, adoption took care of itself."</p>
+    <p>"Most inconsistency doesn't come from missing components. It comes from small decisions nobody wrote down. Writing them down did more for consistency than any new component."</p>
   </div>
 </section>
 
@@ -366,15 +368,15 @@
   <ul class="icon-list">
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Tokens are the foundation, not an optional layer</h3><p>Building components before defining tokens means you'll refactor everything later. Doing it in the right order is slower at the start and much faster at every step after.</p></div>
+      <div class="icon-item-body"><h3>Conventions matter as much as components</h3><p>The library covers what to use. The conventions cover how to use it, and that's where most of the drift was.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Governance is part of the system</h3><p>A library without a process for how it evolves becomes outdated fast. The maintenance process is as important as the initial build.</p></div>
+      <div class="icon-item-body"><h3>The workflow is part of the system</h3><p>A clear path from WIP to In Review to Archive makes it obvious what's ready to build. That saves as much time as any component.</p></div>
     </li>
     <li class="icon-item">
       <div class="icon-badge green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="#d4f270" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="icon-item-body"><h3>Shared language between design and dev changes everything</h3><p>When the token names match the CSS variable names, back-and-forth drops dramatically. It's worth the upfront alignment conversation.</p></div>
+      <div class="icon-item-body"><h3>Design for the real audience</h3><p>Many EcoTree customers are older. A 16px minimum and no hover-only interactions came from knowing who actually uses the product.</p></div>
     </li>
   </ul>
 </section>
