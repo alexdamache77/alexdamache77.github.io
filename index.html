@@ -122,33 +122,36 @@
 
     .hero-layout {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       gap: clamp(40px, 6vw, 96px);
       align-items: center;
     }
 
     .hero-photo {
-      width: min(100%, 300px);
-      aspect-ratio: 1;
+      width: min(100%, 480px);
       justify-self: end;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #111;
-      flex-shrink: 0;
       opacity: 0;
       animation: fadeUp 0.6s ease forwards 0.1s;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,0.14),
-        0 0 0 4px rgba(255,255,255,0.04),
-        0 16px 48px rgba(0,0,0,0.5),
-        inset 0 1px 0 rgba(255,255,255,0.18);
     }
+    .hero-photo { position: relative; }
     .hero-photo img {
+      position: relative;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 70% center;
-      filter: grayscale(1);
+      height: auto;
+      display: block;
+    }
+    .hero-ad {
+      position: absolute;
+      inset: 0;
+      -webkit-mask: url(hero-ad-mask.png) center / 100% 100% no-repeat;
+      mask: url(hero-ad-mask.png) center / 100% 100% no-repeat;
+      background: linear-gradient(115deg, #3a3d42 0%, #3b4528 25%, #2a3a4c 50%, #3a2f4a 75%, #3a3d42 100%);
+      background-size: 400% 400%;
+      animation: adShift 24s ease-in-out infinite alternate;
+    }
+    @keyframes adShift {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
     }
 
     .hero-content { }
@@ -202,7 +205,7 @@
       }
       .hero-photo {
         order: -1;
-        width: 112px;
+        width: min(100%, 260px);
         justify-self: start;
       }
       .hero-sub { font-size: 16px; }
@@ -492,6 +495,7 @@
       .hero-photo, .hero-eyebrow, .hero h1, .hero-sub, .hero-links,
       .metric, .project-card { animation: none; opacity: 1; transform: none; }
       .hero::before { animation: none; }
+      .hero-ad { animation: none; background: #3a3d42; }
     }
 
     /* ── Responsive ── */
@@ -562,7 +566,8 @@
           </div>
         </div>
         <div class="hero-photo">
-          <img src="Alex-Damache.jpg" alt="Alex Damache" />
+          <div class="hero-ad" aria-hidden="true"></div>
+          <img src="hero-person.png" alt="Alex Damache in front of the AD logo" width="1000" height="674" />
         </div>
       </div>
     </div>
